@@ -22,8 +22,8 @@
 	"type": "module",
 	"exports": {
 		".": {
-			"import": "./dist/index.js",
-			"types": "./dist/index.d.ts"
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
 		}
 	},
 	"types": "./dist/index.d.ts",
@@ -67,11 +67,11 @@
 		"oxlint": "^1.14.0",
 		"prettier": "^3.6.2",
 		"semantic-release": "^25.0.1",
-		"tsdown": "0.15.0",
+		"tsdown": "0.16.8",
 		"typescript": "^5.9.2",
 		"vitest": "3.2.4"
 	},
-	"packageManager": "pnpm@10.15.1",
+	"packageManager": "pnpm@12.27.0",
 	"engines": {
 		"node": ">=20"
 	},
@@ -79,6 +79,11 @@
 		"access": "public"
 	},
 	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "12.27.0",
+			"onFail": "warn"
+		},
 		"runtime": {
 			"name": "node",
 			"version": ">=20",

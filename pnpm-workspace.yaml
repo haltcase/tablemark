@@ -1,7 +1,9 @@
-onlyBuiltDependencies:
-  - esbuild
-  - lefthook
-  - unrs-resolver
+pmOnFail: download
+
+allowBuilds:
+  esbuild: true
+  lefthook: true
+  unrs-resolver: true
 
 patchedDependencies:
   wordwrapjs: patches/wordwrapjs.patch

@@ -2,23 +2,18 @@
 
 ## Installation
 
-This project uses [pnpm](https://pnpm.io). If you don't have pnpm installed
-(or its version doesn't match the range specified in the `engine` field of
-`package.json`), run:
+This project uses [pnpm](https://pnpm.io). If you don't have pnpm 12 installed,
+run:
 
 ```sh
-npm install --global pnpm@10 && pnpm setup
+npm install --global pnpm@12
 ```
 
 Or, see the [pnpm installation docs](https://pnpm.io/installation) for other installation options.
 
 > From here, pnpm will automatically download and run the version of pnpm
-> specified in the `packageManager` field of `package.json`. This is the same
-> field used by Corepack.
->
-> pnpm v10 was the first version to support this by default.
->
-> See https://pnpm.io/npmrc#manage-package-manager-versions
+> specified in `devEngines.packageManager`. The matching `packageManager`
+> field also pins the version for Corepack.
 
 Then, run:
 

@@ -10,18 +10,9 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Install pnpm
-      uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda
+    - name: Install pnpm, Node.js and dependencies
+      uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
       with:
-        package_json_file: package.json
-        run_install: false
-
-    - name: Install Node.js
-      uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e
-      with:
-        node-version: ${{ inputs.node-version }}
-        cache: pnpm
-
-    - name: Install dependencies
-      shell: bash
-      run: pnpm install
+        runtime: node@${{ inputs.node-version }}
+        cache: true
+        require-lockfile: true
