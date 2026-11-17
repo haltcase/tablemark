@@ -3,44 +3,45 @@
 	"version": "0.0.0-dev",
 	"description": "Generate markdown tables from a list of objects or JSON data.",
 	"keywords": [
-		"markdown",
-		"table",
-		"tables",
-		"json",
 		"convert",
 		"generate",
 		"ghfm",
+		"json",
+		"markdown",
+		"table",
 		"tableify",
+		"tables",
 		"typescript"
 	],
 	"homepage": "https://github.com/haltcase/tablemark",
 	"bugs": "https://github.com/haltcase/tablemark/issues",
-	"repository": "https://github.com/haltcase/tablemark",
 	"license": "MIT",
 	"author": "Bo Lingen <bo@haltcase.dev> (https://github.com/haltcase)",
-	"sideEffects": false,
+	"repository": "https://github.com/haltcase/tablemark",
+	"files": [
+		"dist"
+	],
 	"type": "module",
+	"sideEffects": false,
+	"types": "./dist/index.d.ts",
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
 			"import": "./dist/index.js"
 		}
 	},
-	"types": "./dist/index.d.ts",
-	"files": [
-		"dist"
-	],
-	"scripts": {
-		"build": "tsdown",
-		"eslint:check": "eslint src tests",
-		"format": "oxlint --fix && eslint --fix src tests && prettier --write src tests",
-		"oxlint:check": "oxlint",
-		"prepublishOnly": "vitest --run && pnpm build",
-		"prettier:check": "prettier --check src tests",
-		"test": "vitest",
-		"typescript:check": "tsgo"
+	"publishConfig": {
+		"access": "public"
 	},
-	"prettier": "@haltcase/style/prettier",
+	"scripts": {
+		"build": "vp pack",
+		"check": "vp check",
+		"format": "vp check --fix",
+		"prepare": "vp hooks enable",
+		"prepublishOnly": "vp test run && vp pack",
+		"test": "vp test",
+		"types": "vp check --no-fmt --no-lint"
+	},
 	"dependencies": {
 		"ansi-regex": "^6.2.2",
 		"change-case": "^5.4.4",
@@ -56,27 +57,16 @@
 		"@commitlint/cli": "^19.8.1",
 		"@commitlint/config-conventional": "^19.8.1",
 		"@commitlint/types": "^19.8.1",
-		"@haltcase/style": "^7.3.1",
+		"@haltcase/style": "9.0.0",
+		"@octokit/openapi-webhooks-types": "^12.2.0",
 		"@octokit/types": "^14.1.0",
 		"@types/node": "^24.3.1",
 		"@types/wordwrapjs": "^5.1.2",
-		"@typescript/native-preview": "7.0.0-dev.20250910.1",
-		"eslint": "^9.35.0",
-		"eslint-plugin-oxlint": "^1.14.0",
-		"lefthook": "^1.12.4",
-		"oxlint": "^1.14.0",
-		"prettier": "^3.6.2",
 		"semantic-release": "^25.0.1",
-		"tsdown": "0.16.8",
-		"typescript": "^5.9.2",
-		"vitest": "3.2.4"
-	},
-	"packageManager": "pnpm@12.27.0",
-	"engines": {
-		"node": ">=20"
-	},
-	"publishConfig": {
-		"access": "public"
+		"tsrs": "catalog:",
+		"typescript": "npm:@typescript/typescript6@6.0.2",
+		"vite": "catalog:",
+		"vite-plus": "catalog:"
 	},
 	"devEngines": {
 		"packageManager": {
@@ -86,8 +76,12 @@
 		},
 		"runtime": {
 			"name": "node",
-			"version": ">=20",
+			"version": "^22.18.0 || ^24.11.0 || >=26.0.0",
 			"onFail": "error"
 		}
-	}
+	},
+	"engines": {
+		"node": ">=20"
+	},
+	"packageManager": "pnpm@12.27.0"
 }

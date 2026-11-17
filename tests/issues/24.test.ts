@@ -1,6 +1,6 @@
 // https://github.com/haltcase/tablemark/issues/24
 
-import { expect, test } from "vitest";
+import { expect, test } from "vite-plus/test";
 
 import { tablemark } from "../../src/index.js";
 import { snapshotFile } from "../helpers.js";

@@ -25,10 +25,8 @@ import type {
 } from "./types.js";
 
 type StringWrapMethod = (string: string, width: number) => string[];
-type StringWidthMethod = (
-	string: string,
-	shouldCountAnsiEscapeCodes?: boolean
-) => number;
+
+type StringWidthMethod = (string: string, shouldCountAnsiEscapeCodes?: boolean) => number;
 
 const pipeRegex = /\|/g;
 const astralCharacterRegex = /[\u{10000}-\u{10FFFF}]/u;
@@ -77,11 +75,8 @@ export const getIsSomeTruncateStrategy = (
 	columnIndex: number
 ): boolean => {
 	const isColumnSomeTruncateStrategy =
-		/* eslint-disable @typescript-eslint/prefer-nullish-coalescing */
-		config.columns[columnIndex]?.overflowStrategy?.includes("truncate") ||
-		config.columns[columnIndex]?.overflowHeaderStrategy?.includes("truncate") ||
-		/* eslint-enable @typescript-eslint/prefer-nullish-coalescing */
-		false;
+		(config.columns[columnIndex]?.overflowStrategy?.includes("truncate") ?? false) ||
+		(config.columns[columnIndex]?.overflowHeaderStrategy?.includes("truncate") ?? false);
 
 	const isRootSomeTruncateStrategy =
 		config.overflowStrategy.includes("truncate") ||
@@ -117,8 +112,7 @@ export const getStringWrapMethod = (
 	config: TablemarkOptionsNormalized,
 	columnIndex: number
 ): StringWrapMethod => {
-	const { textHandlingStrategy = config.textHandlingStrategy } =
-		config.columns[columnIndex] ?? {};
+	const { textHandlingStrategy = config.textHandlingStrategy } = config.columns[columnIndex] ?? {};
 
 	switch (textHandlingStrategy) {
 		case textHandlingStrategies.auto: {
@@ -130,6 +124,7 @@ export const getStringWrapMethod = (
 		case textHandlingStrategies.basic: {
 			return basicStringWrap;
 		}
+		// no default
 	}
 };
 
@@ -150,10 +145,7 @@ export const advancedStringWidth: StringWidthMethod = (
 	return width;
 };
 
-export const autoStringWidth: StringWidthMethod = (
-	string,
-	shouldCountAnsiEscapeCodes
-) => {
+export const autoStringWidth: StringWidthMethod = (string, shouldCountAnsiEscapeCodes) => {
 	if (hasSpecialCharacters(string)) {
 		return advancedStringWidth(string, shouldCountAnsiEscapeCodes);
 	}
@@ -199,8 +191,8 @@ export const toCellText: ToCellText = ({ value }) => {
 		return "";
 	}
 
-	// eslint-disable-next-line @typescript-eslint/no-base-to-string
-	return String(value).replaceAll(pipeRegex, "\\|");
+	// oxlint-disable-next-line typescript/no-base-to-string -- Preserve the default conversion for custom cell values.
+	return String(value).replaceAll(pipeRegex, String.raw`\|`);
 };
 
 const defaultOptions: TablemarkOptionsNormalized = {
@@ -222,10 +214,8 @@ const defaultOptions: TablemarkOptionsNormalized = {
 	wrapWithGutters: false
 };
 
-const handleDeprecatedOptions = (
-	options: TablemarkOptions
-): TablemarkOptions => {
-	/* eslint-disable @typescript-eslint/no-deprecated */
+const handleDeprecatedOptions = (options: TablemarkOptions): TablemarkOptions => {
+	/* oxlint-disable typescript/no-deprecated -- Normalize legacy options for existing callers. */
 	// Use `wrapWidth` as `maxWidth` if `maxWidth` is not set.
 	if (options.wrapWidth != null && options.maxWidth == null) {
 		options.maxWidth = options.wrapWidth;
@@ -237,14 +227,12 @@ const handleDeprecatedOptions = (
 		options.headerCase = options.caseHeaders ? "sentenceCase" : "preserve";
 		delete options.caseHeaders;
 	}
-	/* eslint-enable @typescript-eslint/no-deprecated */
+	/* oxlint-enable typescript/no-deprecated */
 
 	return options;
 };
 
-export const normalizeOptions = (
-	options: TablemarkOptions
-): TablemarkOptionsNormalized => {
+export const normalizeOptions = (options: TablemarkOptions): TablemarkOptionsNormalized => {
 	// Mutate the input options to preprocess deprecated properties.
 	handleDeprecatedOptions(options);
 
@@ -273,6 +261,7 @@ export const normalizeOptions = (
 			normalizedOptions.stringWrapMethod = basicStringWrap;
 			break;
 		}
+		// no default
 	}
 
 	normalizedOptions.columns =
@@ -285,14 +274,11 @@ export const normalizeOptions = (
 				name: descriptor.name,
 				align: descriptor.align ?? normalizedOptions.align,
 				maxWidth: descriptor.maxWidth ?? normalizedOptions.maxWidth,
-				overflowStrategy:
-					descriptor.overflowStrategy ?? normalizedOptions.overflowStrategy,
+				overflowStrategy: descriptor.overflowStrategy ?? normalizedOptions.overflowStrategy,
 				overflowHeaderStrategy:
-					descriptor.overflowHeaderStrategy ??
-					normalizedOptions.overflowHeaderStrategy,
+					descriptor.overflowHeaderStrategy ?? normalizedOptions.overflowHeaderStrategy,
 				textHandlingStrategy:
-					descriptor.textHandlingStrategy ??
-					normalizedOptions.textHandlingStrategy,
+					descriptor.textHandlingStrategy ?? normalizedOptions.textHandlingStrategy,
 				width: descriptor.width
 			} satisfies ColumnDescriptor;
 		}) ?? [];
@@ -303,12 +289,8 @@ export const normalizeOptions = (
 /**
  * Replace all line breaks in `text` with the given `replacementCharacter`.
  */
-export const stripLineBreaks = (
-	text: string,
-	replacementCharacter = " "
-): string => {
-	return text.replaceAll(lineEndingRegex, replacementCharacter);
-};
+export const stripLineBreaks = (text: string, replacementCharacter = " "): string =>
+	text.replaceAll(lineEndingRegex, replacementCharacter);
 
 /**
  * Calculate the visual width of a given multiline text by finding its longest
@@ -327,23 +309,21 @@ export const getMaxStringWidth = (
 				? [stripLineBreaks(text)]
 				: text.split(
 						lineEndingRegex,
-						config.lineBreakStrategy === lineBreakStrategies.truncate
-							? 1
-							: undefined
+						config.lineBreakStrategy === lineBreakStrategies.truncate ? 1 : undefined
 					);
 
-		const longestLineWidth =
-			lines.reduce<number>(
-				(currentMax, nextString) =>
-					Math.max(
-						currentMax,
-						autoStringWidth(nextString, config.countAnsiEscapeCodes)
-					),
-				0
-			) +
-			(config.lineBreakStrategy === lineBreakStrategies.truncate
-				? truncationCharacter.length
-				: 0);
+		let longestLineWidth = 0;
+
+		for (const line of lines) {
+			longestLineWidth = Math.max(
+				longestLineWidth,
+				autoStringWidth(line, config.countAnsiEscapeCodes)
+			);
+		}
+
+		if (config.lineBreakStrategy === lineBreakStrategies.truncate) {
+			longestLineWidth += truncationCharacter.length;
+		}
 
 		return longestLineWidth;
 	}

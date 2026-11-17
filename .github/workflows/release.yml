@@ -7,7 +7,8 @@ on:
   workflow_dispatch:
     inputs:
       acknowledge:
-        description: "I understand that this action will publish everything on canary to the latest tag"
+        description:
+          "I understand that this action will publish everything on canary to the latest tag"
         required: true
         type: boolean
 

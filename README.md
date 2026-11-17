@@ -64,9 +64,8 @@ tablemark (input: InputData, options?: TablemarkOptions): string
 > **Arguments**
 
 - `InputData` input: the data to table-ify as an array or iterable of objects
-  - Note that nested objects are not supported. Use
-    [`options.toCellText`](#optionstocelltext) to customize how nested objects
-    and other non-string values are output.
+  - Note that nested objects are not supported. Use [`options.toCellText`](#optionstocelltext) to
+    customize how nested objects and other non-string values are output.
 
 - `TablemarkOptions` options:
 
@@ -96,15 +95,14 @@ If `input` is an empty array, an empty string is returned.
 
 > **Throws**
 
-`TypeError`: when `input` is not iterable (e.g., an array)<br />
-`TypeError`: when an unknown column alignment option is provided<br />
-`RangeError`: when `config.unknownKeyStrategy === "throw"` and an unknown key in an object is encountered
+`TypeError`: when `input` is not iterable (e.g., an array)<br /> `TypeError`: when an unknown column
+alignment option is provided<br /> `RangeError`: when `config.unknownKeyStrategy === "throw"` and an
+unknown key in an object is encountered
 
 > [!NOTE]
-> The keys of the first encountered object are used for the table's headers.
-> By default, any other keys from successive objects will be ignored,
-> excluding those columns from the table. You can customize this behavior to
-> make this raise an error by using `config.unknownKeyStrategy`.
+> The keys of the first encountered object are used for the table's headers. By default, any other
+> keys from successive objects will be ignored, excluding those columns from the table. You can
+> customize this behavior to make this raise an error by using `config.unknownKeyStrategy`.
 
 ### `options.align`
 
@@ -127,15 +125,20 @@ tablemark(
 
 ### `options.columns`
 
-Describe the columns of the table. Each column can be a simple string to rename the column or an object with properties to further customize the column's behavior. The following properties are available and will override behavior specified elsewhere in `options`:
+Describe the columns of the table. Each column can be a simple string to rename the column or an
+object with properties to further customize the column's behavior. The following properties are
+available and will override behavior specified elsewhere in `options`:
 
 - `name`: Name of the column used as the title in the header row.
 - `align`: Horizontal alignment of the column content.
 - `maxWidth`: Maximum content width of this column.
 - `overflowHeaderStrategy`: How to handle overflowing text in header cells. Defaults to `"wrap"`.
-- `overflowStrategy`: How to handle overflowing text in this column. Defaults to the root `overflowStrategy`.
-- `textHandlingStrategy`: How to handle text in this column. Defaults to the root `textHandlingStrategy`.
-- `width`: Fixed display width for the column, overriding both the root- and column-level `maxWidth` setting.
+- `overflowStrategy`: How to handle overflowing text in this column. Defaults to the root
+  `overflowStrategy`.
+- `textHandlingStrategy`: How to handle text in this column. Defaults to the root
+  `textHandlingStrategy`.
+- `width`: Fixed display width for the column, overriding both the root- and column-level `maxWidth`
+  setting.
 
 ```js
 tablemark(
@@ -145,11 +148,7 @@ tablemark(
 		{ name: "Lee", age: 23, isCool: true }
 	],
 	{
-		columns: [
-			"first name",
-			{ name: "how old", align: "center" },
-			"are they cool"
-		]
+		columns: ["first name", { name: "how old", align: "center" }, "are they cool"]
 	}
 );
 
@@ -172,7 +171,9 @@ tablemark(
 
 ### `options.countAnsiEscapeCodes`
 
-Control whether to count ANSI escape codes when calculating string width. The default is `false`, meaning ANSI codes are ignored. Setting this to `true` is useful when the output is not intended for a terminal, such as when generating a markdown table for an example in a README file.
+Control whether to count ANSI escape codes when calculating string width. The default is `false`,
+meaning ANSI codes are ignored. Setting this to `true` is useful when the output is not intended for
+a terminal, such as when generating a markdown table for an example in a README file.
 
 ```ts
 const data = [
@@ -197,7 +198,8 @@ tablemark(data, { countAnsiEscapeCodes: true });
 
 ### `options.headerCase`
 
-Control the casing of headers derived from input object keys. The default is `"sentenceCase"`. The options are:
+Control the casing of headers derived from input object keys. The default is `"sentenceCase"`. The
+options are:
 
 - `"preserve"`: Keep the original case
 - `"camelCase"`: Example: twoWords
@@ -249,8 +251,7 @@ tablemark([{ name: "Bob" }], { lineEnding: "\r\n" });
 
 ### `options.maxWidth`
 
-Set `options.maxWidth` to wrap any content at that length onto a new
-adjacent line:
+Set `options.maxWidth` to wrap any content at that length onto a new adjacent line:
 
 ```js
 tablemark(
@@ -270,13 +271,13 @@ tablemark(
 ```
 
 > [!NOTE]
-> To output valid [GitHub Flavored Markdown](https://github.github.com/gfm/) a
-> cell must not contain newlines. Consider replacing those with `<br />` (e.g.,
-> using `options.toCellText`).
+> To output valid [GitHub Flavored Markdown](https://github.github.com/gfm/) a cell must not contain
+> newlines. Consider replacing those with `<br />` (e.g., using `options.toCellText`).
 
 ### `options.overflowHeaderStrategy`
 
-Control how overflowing text in header cells is handled. The options are the same as `overflowStrategy`. The default is `"wrap"`.
+Control how overflowing text in header cells is handled. The options are the same as
+`overflowStrategy`. The default is `"wrap"`.
 
 ### `options.overflowStrategy`
 
@@ -332,23 +333,22 @@ tablemark(
 
 ### `options.textHandlingStrategy`
 
-By default, tablemark attempts to detect and handle text containing characters
-like emoji, [halfwidth and
-fullwidth](https://en.wikipedia.org/wiki/Halfwidth_and_fullwidth_forms)
-characters, and ANSI escape codes (like terminal colors and styles).
+By default, tablemark attempts to detect and handle text containing characters like emoji,
+[halfwidth and fullwidth](https://en.wikipedia.org/wiki/Halfwidth_and_fullwidth_forms) characters,
+and ANSI escape codes (like terminal colors and styles).
 
 Other options, which are only recommended for very specific use cases, are:
 
-- `"auto"` (default): Automatically determine the best text handling strategy
-  based on the input data. This is the recommended option for most use cases.
-- `"basic"`: Faster, but lacks support for properly wrapping text containing
-  certain emojis, halfwidth and fullwidth characters, and ANSI styles.
-- `"advanced"`: Forces proper handling of emoji, halfwidth and fullwidth
-  characters, and ANSI styles, but is slow for large datasets.
+- `"auto"` (default): Automatically determine the best text handling strategy based on the input
+  data. This is the recommended option for most use cases.
+- `"basic"`: Faster, but lacks support for properly wrapping text containing certain emojis,
+  halfwidth and fullwidth characters, and ANSI styles.
+- `"advanced"`: Forces proper handling of emoji, halfwidth and fullwidth characters, and ANSI
+  styles, but is slow for large datasets.
 
-To illustrate the difference, notice how the first example below doesn't
-accurately align the `|` characters of the row containing the CJK and doesn't
-apply the ANSI styles correctly while the second example does.
+To illustrate the difference, notice how the first example below doesn't accurately align the `|`
+characters of the row containing the CJK and doesn't apply the ANSI styles correctly while the
+second example does.
 
 ```js
 tablemark(
@@ -402,9 +402,9 @@ tablemark(
 
 ### `options.toCellText`
 
-Transform the contents of a body cell. This function is called with an object
-containing the `key` of the column and the `value` of the cell and should
-return a `string` to be used as the cell's content.
+Transform the contents of a body cell. This function is called with an object containing the `key`
+of the column and the `value` of the cell and should return a `string` to be used as the cell's
+content.
 
 ```js
 const toCellText = ({ key, value }) => {
@@ -444,9 +444,9 @@ tablemark(
 
 #### TypeScript object key inference
 
-If you define your `toCellText` function directly within the `tablemark`
-function call as shown above, the type of the `key` property may be
-automatically constrained to the keys of your input (if known).
+If you define your `toCellText` function directly within the `tablemark` function call as shown
+above, the type of the `key` property may be automatically constrained to the keys of your input (if
+known).
 
 ```ts
 tablemark([{ name: "Bob", role: "Admin" }], {
@@ -457,9 +457,8 @@ tablemark([{ name: "Bob", role: "Admin" }], {
 });
 ```
 
-If you want to extract that definition elsewhere, use tablemark's
-`ToCellText` type, and combine it with the `GetDataKeys` helper type
-for strong typing.
+If you want to extract that definition elsewhere, use tablemark's `ToCellText` type, and combine it
+with the `GetDataKeys` helper type for strong typing.
 
 ```ts
 import { tablemark, type ToCellText, type GetDataKeys } from "tablemark";
@@ -478,12 +477,12 @@ tablemark(data, {
 
 ### `options.toHeaderTitle`
 
-Transform your header titles. This function is called with an object containing
-the `key` of the column and the `title` of the header cell and should return a
-`string` to be used as the header cell's content.
+Transform your header titles. This function is called with an object containing the `key` of the
+column and the `title` of the header cell and should return a `string` to be used as the header
+cell's content.
 
-This transformation is applied _after_ `headerCase`, so this function will be
-called with both the original object key as well as the cased title.
+This transformation is applied _after_ `headerCase`, so this function will be called with both the
+original object key as well as the cased title.
 
 ```js
 const toHeaderTitle = ({ key, title }) => {
@@ -511,9 +510,9 @@ tablemark(
 
 #### TypeScript object key inference
 
-If you define your `toHeaderTitle` function directly within the `tablemark`
-function call as shown above, the type of the `key` property can be
-automatically constrained to the keys of your input (if known).
+If you define your `toHeaderTitle` function directly within the `tablemark` function call as shown
+above, the type of the `key` property can be automatically constrained to the keys of your input (if
+known).
 
 ```ts
 tablemark([{ name: "Bob", role: "Admin" }], {
@@ -524,19 +523,15 @@ tablemark([{ name: "Bob", role: "Admin" }], {
 });
 ```
 
-If you want to extract that definition elsewhere, use tablemark's
-`ToHeaderTitle` type, and combine it with the `GetDataKeys` helper type for
-strong typing.
+If you want to extract that definition elsewhere, use tablemark's `ToHeaderTitle` type, and combine
+it with the `GetDataKeys` helper type for strong typing.
 
 ```ts
 import { tablemark, type ToHeaderTitle, type GetDataKeys } from "tablemark";
 
 const data = [{ name: "Bob", role: "Admin" }] as const;
 
-const toHeaderTitle: ToHeaderTitle<GetDataKeys<typeof data>> = ({
-	key,
-	title
-}) => {
+const toHeaderTitle: ToHeaderTitle<GetDataKeys<typeof data>> = ({ key, title }) => {
 	// `key` is of type `name | role`
 	return title;
 };
@@ -587,21 +582,24 @@ tablemark(
 
 ## See also
 
-- [`tablemark-cli`](https://github.com/haltcase/tablemark-cli) &ndash; use this module from the command line
+- [`tablemark-cli`](https://github.com/haltcase/tablemark-cli) &ndash; use this module from the
+  command line
 
 And several tools that power tablemark:
 
 - [`ansi-regex`] &ndash; regular expression for matching ANSI escape codes
-- [`change-case`] &ndash; convert strings between camelCase, PascalCase, Capital Case, snake_case and more
-- [`string-width`] &ndash; get the visual width of a string - the number of columns required to display it
+- [`change-case`] &ndash; convert strings between camelCase, PascalCase, Capital Case, snake_case
+  and more
+- [`string-width`] &ndash; get the visual width of a string - the number of columns required to
+  display it
 - [`wrap-ansi`] &ndash; wordwrap a string with ANSI escape codes
 
 ## Contributing
 
-Search the [issues](https://github.com/haltcase/tablemark/issues) if you come
-across any trouble, open a new one if it hasn't been posted, or, if you're
-able, open a [pull request](https://help.github.com/articles/about-pull-requests/).
-Contributions of any kind are welcome in this project.
+Search the [issues](https://github.com/haltcase/tablemark/issues) if you come across any trouble,
+open a new one if it hasn't been posted, or, if you're able, open a
+[pull request](https://help.github.com/articles/about-pull-requests/). Contributions of any kind are
+welcome in this project.
 
 The following people have already contributed their time and effort:
 

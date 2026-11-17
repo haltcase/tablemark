@@ -2,8 +2,7 @@
 
 ## Installation
 
-This project uses [pnpm](https://pnpm.io). If you don't have pnpm 12 installed,
-run:
+This project uses [pnpm](https://pnpm.io). If you don't have pnpm 12 installed, run:
 
 ```sh
 npm install --global pnpm@12
@@ -11,9 +10,8 @@ npm install --global pnpm@12
 
 Or, see the [pnpm installation docs](https://pnpm.io/installation) for other installation options.
 
-> From here, pnpm will automatically download and run the version of pnpm
-> specified in `devEngines.packageManager`. The matching `packageManager`
-> field also pins the version for Corepack.
+The exact pnpm version is recorded in `devEngines.packageManager` and `packageManager` in
+`package.json`.
 
 Then, run:
 
@@ -23,15 +21,14 @@ pnpm install
 
 ## Before creating a pull request
 
-It's generally advised to create an issue before opening a pull request so the
-changes can be considered and receive feedback. Pull requests should never
-target `main`, but instead should typically target `canary` (or possibly
-another pre-release branch).
+It's generally advised to create an issue before opening a pull request so the changes can be
+considered and receive feedback. Pull requests should never target `main`, but instead should
+typically target `canary` (or possibly another pre-release branch).
 
 ## Release pipeline
 
-The default branch for this repository is `canary`. Each relevant commit into
-`canary` triggers a pre-release publish to npm on the `canary` dist-tag.
+The default branch for this repository is `canary`. Each relevant commit into `canary` triggers a
+pre-release publish to npm on the `canary` dist-tag.
 
 These releases can be previewed:
 
@@ -45,21 +42,20 @@ pnpm add --save-dev tablemark@canary
 pnpm add --save-dev tablemark@5.0.0-canary.1
 ```
 
-Once changes are ready for mainline release, merging `canary` &rarr; `main`
-will trigger a publish to npm on the `latest` dist-tag. However, protections
-on branches require a specific workflow &mdash; see below for details.
+Once changes are ready for mainline release, merging `canary` &rarr; `main` will trigger a publish
+to npm on the `latest` dist-tag. However, protections on branches require a specific workflow
+&mdash; see below for details.
 
-Multiple changes should be grouped together when possible to reduce the
-number of version increments made to official releases.
+Multiple changes should be grouped together when possible to reduce the number of version increments
+made to official releases.
 
 ## Workflow
 
 ### Collaborators
 
-Once changes are approved to merge into `main` (or `canary`), it's important
-**not** to merge using the GitHub pull request UI. In fact, there are branch
-rules in place to disallow that. Instead, we use a comment command to trigger
-releases.
+Once changes are approved to merge into `main` (or `canary`), it's important **not** to merge using
+the GitHub pull request UI. In fact, there are branch rules in place to disallow that. Instead, we
+use a comment command to trigger releases.
 
 #### Prereleases
 
@@ -76,9 +72,9 @@ When changes in `canary` are ready to be mainlined for a stable release:
 2. Wait for check & review requirements to be satisfied
 3. Comment on the PR with `!release this` to start merging, which will trigger a release
 
-> The [Release workflow](https://github.com/haltcase/tablemark/actions/workflows/release.yml)
-> can also be triggered manually to merge `canary` into `main` (the PR comment
-> method uses it behind the scenes).
+> The [Release workflow](https://github.com/haltcase/tablemark/actions/workflows/release.yml) can
+> also be triggered manually to merge `canary` into `main` (the PR comment method uses it behind the
+> scenes).
 >
 > ![Release workflow](.github/media/release-workflow.png)
 
@@ -88,15 +84,16 @@ When changes in `canary` are ready to be mainlined for a stable release:
 2. Create a new branch, e.g., `feat/revolutionary-thing`
 3. Make changes, then open a pull request to merge your branch into `canary`
 
-From here, your changes will flow through the collaborator workflow and
-eventually end up in a release. :tada:
+From here, your changes will flow through the collaborator workflow and eventually end up in a
+release. :tada:
 
 ## Commits and release versioning
 
-This repository uses [semantic-release](https://semantic-release.gitbook.io/semantic-release/)
-to automate releases &mdash; including versioning and release note generation.
+This repository uses [semantic-release](https://semantic-release.gitbook.io/semantic-release/) to
+automate releases &mdash; including versioning and release note generation.
 
-Commit standards are based on [`@commitlint/config-conventional`](https://github.com/conventional-changelog/commitlint/blob/-/%40commitlint/config-conventional).
+Commit standards are based on
+[`@commitlint/config-conventional`](https://github.com/conventional-changelog/commitlint/blob/-/%40commitlint/config-conventional).
 
 ### Creating a commit
 
@@ -114,11 +111,11 @@ https://github.com/haltcase/tablemark/blob/-/commitlint.config.ts
 
 ### How commits affect versions
 
-By default, commits with the `feat` type will cause a minor version bump, and
-commits with the `fix` or `perf` type will cause a patch version bump.
+By default, commits with the `feat` type will cause a minor version bump, and commits with the `fix`
+or `perf` type will cause a patch version bump.
 
-If your commit is a breaking change, which will create new major release, you
-should add a footer with `BREAKING CHANGE: [message]`
+If your commit is a breaking change, which will create new major release, you should add a footer
+with `BREAKING CHANGE: [message]`
 
 ```
 feat(node)!: require Node.js 24+
@@ -148,9 +145,8 @@ To check for outdated dependencies, run:
 npx npm-check-updates
 ```
 
-This lists which dependencies have updates. Unlike `npm outdated`,
-`npm-check-updates` has a `-u` flag which conveniently updates `package.json`.
+This lists which dependencies have updates. Unlike `npm outdated`, `npm-check-updates` has a `-u`
+flag which conveniently updates `package.json`.
 
-When updating packages, it's important to read the release notes for every
-updated package, including minor updates, as rules and extended configs may
-have changed.
+When updating packages, it's important to read the release notes for every updated package,
+including minor updates, as rules and extended configs may have changed.

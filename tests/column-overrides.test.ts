@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "vite-plus/test";
 
 import { tablemark } from "../src/index.js";
 import { snapshotFile } from "./helpers.js";
@@ -85,11 +85,7 @@ describe("column-level overrides", () => {
 
 		await expect(
 			tablemark(input, {
-				columns: [
-					{ overflowStrategy: "wrap", width: 12 },
-					{ width: 16 },
-					{ width: 12 }
-				]
+				columns: [{ overflowStrategy: "wrap", width: 12 }, { width: 16 }, { width: 12 }]
 			})
 		).toMatchFileSnapshot(snapshotFile("column-width-overflowStrategy-wrap"));
 	});
@@ -104,15 +100,9 @@ describe("column-level overrides", () => {
 		await expect(
 			tablemark(input, {
 				overflowStrategy: "wrap",
-				columns: [
-					{ overflowStrategy: "truncateEnd", width: 12 },
-					{ width: 16 },
-					{ width: 12 }
-				]
+				columns: [{ overflowStrategy: "truncateEnd", width: 12 }, { width: 16 }, { width: 12 }]
 			})
-		).toMatchFileSnapshot(
-			snapshotFile("column-width-overflowStrategy-truncateEnd")
-		);
+		).toMatchFileSnapshot(snapshotFile("column-width-overflowStrategy-truncateEnd"));
 	});
 
 	test("`width` with cell truncation (column `overflowStrategy: 'truncateStart')", async () => {
@@ -125,15 +115,9 @@ describe("column-level overrides", () => {
 		await expect(
 			tablemark(input, {
 				overflowStrategy: "wrap",
-				columns: [
-					{ overflowStrategy: "truncateStart", width: 12 },
-					{ width: 16 },
-					{ width: 12 }
-				]
+				columns: [{ overflowStrategy: "truncateStart", width: 12 }, { width: 16 }, { width: 12 }]
 			})
-		).toMatchFileSnapshot(
-			snapshotFile("column-width-overflowStrategy-truncateStart")
-		);
+		).toMatchFileSnapshot(snapshotFile("column-width-overflowStrategy-truncateStart"));
 	});
 
 	test("`width` with header cell truncation (column `overflowHeaderStrategy: 'truncateEnd')", async () => {
@@ -164,9 +148,7 @@ describe("column-level overrides", () => {
 					{ width: 12, overflowHeaderStrategy: "truncateEnd" }
 				]
 			})
-		).toMatchFileSnapshot(
-			snapshotFile("column-width-overflowHeaderStrategy-truncateEnd")
-		);
+		).toMatchFileSnapshot(snapshotFile("column-width-overflowHeaderStrategy-truncateEnd"));
 	});
 
 	test("`width` with header cell truncation (column `overflowHeaderStrategy: 'truncateStart')", async () => {
@@ -197,8 +179,6 @@ describe("column-level overrides", () => {
 					{ width: 12, overflowHeaderStrategy: "truncateStart" }
 				]
 			})
-		).toMatchFileSnapshot(
-			snapshotFile("column-width-overflowHeaderStrategy-truncateStart")
-		);
+		).toMatchFileSnapshot(snapshotFile("column-width-overflowHeaderStrategy-truncateStart"));
 	});
 });

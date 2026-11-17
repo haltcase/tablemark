@@ -1,5 +1,4 @@
 name: Quality
-
 on:
   pull_request:
   push:
@@ -18,16 +17,10 @@ jobs:
       - name: Install
         uses: ./.github/composite-actions/install
 
-      - run: pnpm test
+      - run: pnpm test run
 
-      - name: Check linting (Oxlint)
-        run: pnpm oxlint:check
+      - name: Run formatting, linting, and type checks
+        run: pnpm check
 
-      - name: Check linting (ESLint)
-        run: pnpm eslint:check
-
-      - name: Check formatting (Prettier)
-        run: pnpm prettier:check
-
-      - name: Check types
-        run: pnpm typescript:check
+      - name: Validate the package
+        run: pnpm build

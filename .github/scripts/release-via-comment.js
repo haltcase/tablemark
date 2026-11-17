@@ -1,10 +1,10 @@
 // @ts-check
 
 /**
- * @typedef {import("@actions/github/lib/context").Context} Context
- * @typedef {import("@actions/core")} Core
- * @typedef {import("@actions/exec")} Exec
- * @typedef {ReturnType<import("@actions/github").getOctokit>} Octokit
+ * @typedef {typeof import("@actions/github").context} Context
+ * @typedef {typeof import("@actions/core")} Core
+ * @typedef {typeof import("@actions/exec")} Exec
+ * @typedef {ReturnType<typeof import("@actions/github").getOctokit>} Octokit
  * @typedef {Awaited<ReturnType<Octokit["rest"]["pulls"]["get"]>>["data"]} PullRequest
  * @typedef {import("@octokit/types")
  * 	.Endpoints["GET /repos/{owner}/{repo}/rules/branches/{branch}"]["response"]
@@ -42,9 +42,9 @@ const execOptions = {
 };
 
 /**
- * @param {(args: string[]) => Promise<number>} execGit
- * @param {object} props
- * @param {PullRequest} props.pr
+ * @param {(args: string[]) => Promise<number>} execGit -
+ * @param {object} props -
+ * @param {PullRequest} props.pr -
  */
 const fastForward = async (execGit, { pr }) => {
 	const {
@@ -53,15 +53,11 @@ const fastForward = async (execGit, { pr }) => {
 	} = process.env;
 
 	const isDownstream =
-		pr.base.repo.fork &&
-		pr.head.repo != null &&
-		pr.base.repo.clone_url !== pr.head.repo.clone_url;
+		pr.base.repo.fork && pr.head.repo != null && pr.base.repo.clone_url !== pr.head.repo.clone_url;
 
 	// prefix head branch name with `origin/` which ensures branch names
 	// containing `/` work properly
-	const headOriginRef = pr.head.ref.startsWith("origin/")
-		? pr.head.ref
-		: `origin/${pr.head.ref}`;
+	const headOriginRef = pr.head.ref.startsWith("origin/") ? pr.head.ref : `origin/${pr.head.ref}`;
 
 	await execGit(["config", "--local", "user.name", USER_NAME]);
 	await execGit(["config", "--local", "user.email", USER_EMAIL]);
@@ -74,31 +70,39 @@ const fastForward = async (execGit, { pr }) => {
 			`Pulling & merging changes from downstream fork ${pr.head.repo?.clone_url}#${pr.head.label}`
 		);
 
-		await execGit([
-			"pull",
-			"--ff-only",
-			pr.head.repo?.clone_url || "<unknown head>",
-			pr.head.ref
-		]);
+		await execGit(["pull", "--ff-only", pr.head.repo?.clone_url || "<unknown head>", pr.head.ref]);
 	} else {
 		await execGit(["merge", "--ff-only", headOriginRef]);
 	}
 
-	await execGit(["push", "origin", `${pr.base.ref}`]);
+	await execGit(["push", "origin", pr.base.ref]);
 };
 
 /**
  *
- * @param {object} props
- * @param {Context} props.context
- * @param {Octokit} props.github
- * @param {PullRequest} props.pr
- * @returns {Promise<{ isOk: boolean, message: string }>}
+ * @param {string} message -
+ * @param {string} [title] -
+ * @returns -
+ */
+const formatSummary = (message, title = "expand for details") =>
+	`<details>
+<summary>${title}</summary>
+
+\`\`\`
+${message}
+\`\`\`
+</details>`;
+
+/**
+ *
+ * @param {object} props -
+ * @param {Context} props.context -
+ * @param {Octokit} props.github -
+ * @param {PullRequest} props.pr -
+ * @returns {Promise<{ isOk: boolean, message: string }>} -
  */
 const verifyCheckSuccess = async ({ context, github, pr }) => {
-	console.log(
-		`Verifying checks (current workflow run: ${context.runId} #${context.runNumber})`
-	);
+	console.log(`Verifying checks (current workflow run: ${context.runId} #${context.runNumber})`);
 
 	const scope = {
 		owner: pr.base.repo.owner.login,
@@ -133,6 +137,7 @@ const verifyCheckSuccess = async ({ context, github, pr }) => {
 
 	if (pending.length > 0) {
 		const jsonSummary = formatSummary(JSON.stringify(pending, undefined, "\t"));
+
 		return {
 			isOk: false,
 			message: `
@@ -151,13 +156,9 @@ ${jsonSummary}
 		branch: pr.base.ref
 	});
 
-	console.log(
-		`Branch rules:\n\n${JSON.stringify(branchRules, undefined, "\t")}`
-	);
+	console.log(`Branch rules:\n\n${JSON.stringify(branchRules, undefined, "\t")}`);
 
-	const foundChecks = branchRules.find(
-		({ type }) => type === "required_status_checks"
-	);
+	const foundChecks = branchRules.find(({ type }) => type === "required_status_checks");
 
 	const requiredStatusChecks =
 		foundChecks?.type === "required_status_checks"
@@ -175,7 +176,7 @@ ${jsonSummary}
 	);
 
 	const checkRuns = requiredChecksResults.flatMap(
-		({ data: { check_runs: checkRuns } }) => checkRuns
+		({ data: { check_runs: resultsCheckRuns } }) => resultsCheckRuns
 	);
 
 	for (const { name, status, conclusion } of checkRuns) {
@@ -199,17 +200,14 @@ ${jsonSummary}
 
 /**
  *
- * @param {object} props
- * @param {PullRequest} props.pr
- * @returns
+ * @param {object} props -
+ * @param {PullRequest} props.pr -
+ * @returns -
  */
 const getIsMergeAllowed = async ({ pr }) => {
 	if (pr.base.ref === releaseBranch) {
 		// merging into `origin/main` is only allowed from `origin/canary`
-		return (
-			pr.head.repo?.clone_url === pr.base.repo.clone_url &&
-			pr.head.ref === prereleaseBranch
-		);
+		return pr.head.repo?.clone_url === pr.base.repo.clone_url && pr.head.ref === prereleaseBranch;
 	}
 
 	if (pr.base.ref === prereleaseBranch) {
@@ -222,11 +220,11 @@ const getIsMergeAllowed = async ({ pr }) => {
 };
 
 /**
- * @param {object} props
- * @param {Context} props.context
- * @param {Octokit} props.github
- * @param {Reaction} props.reaction
- * @returns {Promise<number | undefined>}
+ * @param {object} props -
+ * @param {Context} props.context -
+ * @param {Octokit} props.github -
+ * @param {Reaction} props.reaction -
+ * @returns {Promise<number | undefined>} -
  */
 const reactToComment = async ({ context, github, reaction }) => {
 	if (context.payload.comment == null) {
@@ -251,10 +249,10 @@ const reactToComment = async ({ context, github, reaction }) => {
 
 /**
  *
- * @param {Octokit} github
- * @param {{ owner: string, repo: string }} scope
- * @param {number} pullNumber
- * @returns {(body: string) => any}
+ * @param {Octokit} github -
+ * @param {{ owner: string, repo: string }} scope -
+ * @param {number} pullNumber -
+ * @returns {(body: string) => any} -
  */
 const createAddComment = (github, scope, pullNumber) => (body) =>
 	github.rest.issues.createComment({
@@ -264,23 +262,8 @@ const createAddComment = (github, scope, pullNumber) => (body) =>
 	});
 
 /**
- *
- * @param {string} message
- * @param {string} [title]
- * @returns
- */
-const formatSummary = (message, title = "expand for details") =>
-	`<details>
-<summary>${title}</summary>
-
-\`\`\`
-${message}
-\`\`\`
-</details>`;
-
-/**
- * @param {ScriptProps} props
- * @returns
+ * @param {ScriptProps} props -
+ * @returns -
  */
 export const releaseViaComment = async ({ context, core, exec, github }) => {
 	console.log(
@@ -313,6 +296,7 @@ export const releaseViaComment = async ({ context, core, exec, github }) => {
 `);
 
 		core.setFailed("Pull request is not in a merge-ready state.");
+
 		return;
 	}
 
@@ -340,6 +324,7 @@ export const releaseViaComment = async ({ context, core, exec, github }) => {
 `);
 
 		core.setFailed("Pull request is not mergeable.");
+
 		return;
 	}
 
@@ -351,13 +336,14 @@ export const releaseViaComment = async ({ context, core, exec, github }) => {
 `);
 
 		core.setFailed(`Cannot merge ${message}`);
+
 		return;
 	}
 
 	try {
 		/**
-		 * @param {string[]} args
-		 * @returns {Promise<number>}
+		 * @param {string[]} args -
+		 * @returns {Promise<number>} -
 		 */
 		const execGit = (args) => exec.exec("git", args, execOptions);
 

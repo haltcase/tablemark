@@ -1,5 +1,5 @@
 import { columnsMinimumWidth } from "./constants.js";
-import { transformAnsiString } from "./transformAnsiString.js";
+import { transformAnsiString } from "./transform-ansi-string.js";
 import type {
 	Alignment,
 	NonEmptyData,
@@ -29,19 +29,21 @@ export const initializeProfile = (
 
 	const data = input.map((record, recordIndex) => {
 		const entries: [string, string][] = [];
+
 		for (const [key, value] of Object.entries(record)) {
 			const columnIndex = columnIndices.get(key);
+
 			if (columnIndex === undefined) {
 				if (config.unknownKeyStrategy === "throw") {
-					throw new RangeError(
-						`Unexpected object key '${key}' at record index ${recordIndex}`
-					);
+					throw new RangeError(`Unexpected object key '${key}' at record index ${recordIndex}`);
 				}
+
 				continue;
 			}
 
 			const cellValue = config.toCellText({ key, value });
 			const thisLength = getMaxStringWidth(config, columnIndex, cellValue);
+
 			maxWidthMap.set(key, Math.max(thisLength, maxWidthMap.get(key) ?? 0));
 			entries.push([key, cellValue]);
 		}
@@ -70,9 +72,7 @@ const getColumnTitle = (
 		return suppliedName;
 	}
 
-	const casedTitle = transformAnsiString(key, (part) =>
-		toTextCase(part, config.headerCase)
-	);
+	const casedTitle = transformAnsiString(key, (part) => toTextCase(part, config.headerCase));
 
 	return config.toHeaderTitle?.({ key, title: casedTitle }) ?? casedTitle;
 };
@@ -85,6 +85,7 @@ export const getDataProfile = (
 
 	for (const [columnIndex, key] of profile.keys.entries()) {
 		const title = getColumnTitle(config, key, columnIndex);
+
 		const {
 			align = config.align,
 			maxWidth = config.maxWidth,

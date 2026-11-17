@@ -1,16 +1,7 @@
 {
-	// Extending from the node22 config for now until `@haltcase/style` has a
-	// node24 config.
-	"extends": "@haltcase/style/typescript/node22",
+	"extends": "@haltcase/style/typescript/node24",
 	"compilerOptions": {
-		"target": "es2023",
-		"lib": [
-			"es2023",
-			// This is needed for `Array.fromAsync`; remove it when TypeScript moves
-			// it to an ES edition lib.
-			"ESNext.Array"
-		],
-		"module": "nodenext",
+		"lib": ["es2024"],
 		"moduleResolution": "nodenext",
 		"noEmit": true,
 		"resolveJsonModule": true

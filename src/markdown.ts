@@ -6,11 +6,7 @@ import {
 } from "./constants.js";
 import type { DataProfile } from "./data.js";
 import { getDataProfile } from "./data.js";
-import type {
-	DataRecord,
-	NonEmptyInputData,
-	TablemarkOptionsNormalized
-} from "./types.js";
+import type { DataRecord, NonEmptyInputData, TablemarkOptionsNormalized } from "./types.js";
 import {
 	getIsSomeTruncateStrategy,
 	getOverflowStrategy,
@@ -29,6 +25,7 @@ export const getLine = (
 	const columnCount = columns.length;
 
 	let line = "";
+
 	line += hasGutters ? "|" : " ";
 	line += " ";
 
@@ -73,12 +70,11 @@ export const getRow = (
 					valueWithLineBreakStrategy =
 						(value.split(lineEndingRegex, 1)[0] ?? "") + truncationCharacter;
 				}
+
 				break;
 			}
 			default: {
-				throw new RangeError(
-					`Unknown line break strategy ${String(config.lineBreakStrategy)}`
-				);
+				throw new RangeError(`Unknown line break strategy ${String(config.lineBreakStrategy)}`);
 			}
 		}
 
@@ -89,20 +85,21 @@ export const getRow = (
 		switch (overflowStrategy) {
 			case "wrap": {
 				rowHeight = Math.max(rowHeight, cells.length);
+
 				return cells;
 			}
 			case "truncateStart": {
 				const lastCell = cells.at(-1) ?? "";
+
 				return cells.length === 1 ? cells : [truncationCharacter + lastCell];
 			}
 			case "truncateEnd": {
 				const firstCell = cells[0] ?? "";
+
 				return cells.length === 1 ? cells : [firstCell + truncationCharacter];
 			}
 			default: {
-				throw new RangeError(
-					`Unknown overflow strategy ${String(config.overflowStrategy)}`
-				);
+				throw new RangeError(`Unknown overflow strategy ${config.overflowStrategy}`);
 			}
 		}
 	});
@@ -114,10 +111,8 @@ export const getRow = (
 
 		for (const [columnIndex, cells] of cellValues.entries()) {
 			const cellValue = cells.length > rowIndex ? (cells[rowIndex] ?? "") : "";
-			const isSomeTruncateStrategy = getIsSomeTruncateStrategy(
-				config,
-				columnIndex
-			);
+
+			const isSomeTruncateStrategy = getIsSomeTruncateStrategy(config, columnIndex);
 
 			line.push(
 				pad(
@@ -137,10 +132,7 @@ export const getRow = (
 	return row;
 };
 
-export const getHeader = (
-	profile: DataProfile,
-	config: TablemarkOptionsNormalized
-): string => {
+export const getHeader = (profile: DataProfile, config: TablemarkOptionsNormalized): string => {
 	let result = getRow(profile.titles, profile, config, true);
 
 	const gutterPadding = config.padHeaderSeparator ? " " : "";
@@ -152,11 +144,10 @@ export const getHeader = (
 	for (let index = 0; index < columnCount; index++) {
 		const isSomeTruncateStrategy = getIsSomeTruncateStrategy(config, index);
 
-		const paddingForTruncation = isSomeTruncateStrategy
-			? truncationCharacter.length
-			: 0;
+		const paddingForTruncation = isSomeTruncateStrategy ? truncationCharacter.length : 0;
 
 		const requestedAlignment = profile.alignments[index];
+
 		const isCenterOrLeft =
 			requestedAlignment === alignmentOptions.center ||
 			requestedAlignment === alignmentOptions.left;
@@ -168,11 +159,11 @@ export const getHeader = (
 		const dashWidthOffset = config.padHeaderSeparator ? 2 : 0;
 
 		result += isCenterOrLeft ? ":" : "-";
+
 		result += "-".repeat(
-			(profile.widths[index] ?? columnsMinimumWidth) -
-				dashWidthOffset +
-				paddingForTruncation
+			(profile.widths[index] ?? columnsMinimumWidth) - dashWidthOffset + paddingForTruncation
 		);
+
 		result += isCenterOrRight ? ":" : "-";
 
 		result += `${gutterPadding}|`;
@@ -193,13 +184,11 @@ export const getObjectRow = (
 	const columns = profile.keys.map((key) =>
 		Object.hasOwn(object, key) ? (object[key] ?? "") : ""
 	);
+
 	return getRow(columns, profile, config);
 };
 
-export const getRows = (
-	profile: DataProfile,
-	config: TablemarkOptionsNormalized
-): string => {
+export const getRows = (profile: DataProfile, config: TablemarkOptionsNormalized): string => {
 	let allRows = "";
 
 	for (const object of profile.data) {

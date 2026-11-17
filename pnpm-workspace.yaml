@@ -2,8 +2,20 @@ pmOnFail: download
 
 allowBuilds:
   esbuild: true
-  lefthook: true
-  unrs-resolver: true
+
+catalog:
+  # Keep tsrs version in sync with the one in `vp toolchain`
+  tsrs: 7.1.0-beta.tsrs7
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vite-plus: 1.9.0
+
+publicHoistPattern:
+  # Ensure the Windows-specific tsrs sdk is hoisted to the root to make it
+  # available for the tsdk path in VS Code settings.
+  - "@tsrs/win32-x64"
+
+overrides:
+  "vite@*": "catalog:"
 
 patchedDependencies:
   wordwrapjs: patches/wordwrapjs.patch

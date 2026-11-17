@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "vite-plus/test";
 
 import { tablemark } from "../src/index.js";
 import { snapshotFile } from "./helpers.js";
@@ -31,9 +31,7 @@ describe("basic usage", () => {
 	test("returns an empty string for empty input", async () => {
 		const data: Record<string, unknown>[] = [];
 
-		await expect(tablemark(data)).toMatchFileSnapshot(
-			snapshotFile("empty-input")
-		);
+		await expect(tablemark(data)).toMatchFileSnapshot(snapshotFile("empty-input"));
 	});
 
 	test("nested objects", async () => {
@@ -48,9 +46,7 @@ describe("basic usage", () => {
 			}
 		];
 
-		await expect(tablemark(data)).toMatchFileSnapshot(
-			snapshotFile("nested-objects")
-		);
+		await expect(tablemark(data)).toMatchFileSnapshot(snapshotFile("nested-objects"));
 	});
 
 	test('applies `headerCase: "preserve"` to column titles', async () => {
@@ -129,6 +125,7 @@ describe("basic usage", () => {
 			})
 		).toMatchFileSnapshot(snapshotFile("wrap-maxWidth-5"));
 	});
+
 	test("wraps text to the given column-level `maxWidth`", async () => {
 		const data = [
 			{ name: "Benjamin", age: 21, isCool: false },
@@ -140,11 +137,7 @@ describe("basic usage", () => {
 			tablemark(data, {
 				overflowStrategy: "wrap",
 				maxWidth: 20,
-				columns: [
-					{ name: "Name", maxWidth: 5 },
-					{ name: "Age" },
-					{ name: "Is Cool?" }
-				]
+				columns: [{ name: "Name", maxWidth: 5 }, { name: "Age" }, { name: "Is Cool?" }]
 			})
 		).toMatchFileSnapshot(snapshotFile("wrap-column-maxWidth-5"));
 	});
@@ -285,9 +278,7 @@ describe("basic usage", () => {
 	test("escapes pipe characters in cells by default", async () => {
 		const data = [{ content: "yes | no" }];
 
-		await expect(tablemark(data)).toMatchFileSnapshot(
-			snapshotFile("pipe-escaping-default")
-		);
+		await expect(tablemark(data)).toMatchFileSnapshot(snapshotFile("pipe-escaping-default"));
 	});
 
 	test("pads cells with ANSI styles properly when `textHandlingStrategy: 'advanced'`", async () => {
@@ -301,9 +292,7 @@ describe("basic usage", () => {
 			tablemark(data, {
 				textHandlingStrategy: "advanced"
 			})
-		).toMatchFileSnapshot(
-			snapshotFile("ansi-styles-padding-textHandlingStrategy-advanced")
-		);
+		).toMatchFileSnapshot(snapshotFile("ansi-styles-padding-textHandlingStrategy-advanced"));
 	});
 
 	test("custom `toCellText` passes through ANSI styles when `textHandlingStrategy: 'advanced'`", async () => {
@@ -314,9 +303,7 @@ describe("basic usage", () => {
 				textHandlingStrategy: "advanced",
 				toCellText: ({ value }) => `\u001B[4m${String(value)}\u001B[0m`
 			})
-		).toMatchFileSnapshot(
-			snapshotFile("toCellText-ansi-styles-textHandlingStrategy-advanced")
-		);
+		).toMatchFileSnapshot(snapshotFile("toCellText-ansi-styles-textHandlingStrategy-advanced"));
 	});
 
 	test("custom `toHeaderTitle` passes through ANSI styles when `textHandlingStrategy: 'advanced'`", async () => {
@@ -328,9 +315,7 @@ describe("basic usage", () => {
 				toHeaderTitle: ({ title }) => `\u001B[4m${title}\u001B[0m`
 			})
 		).toMatchFileSnapshot(
-			snapshotFile(
-				"toHeaderTitle-custom-ansi-styles-textHandlingStrategy-advanced"
-			)
+			snapshotFile("toHeaderTitle-custom-ansi-styles-textHandlingStrategy-advanced")
 		);
 	});
 
@@ -340,9 +325,7 @@ describe("basic usage", () => {
 			{ word: "cafe\u0301", note: "noe\u0308l" } // café, noël
 		];
 
-		await expect(tablemark(data)).toMatchFileSnapshot(
-			snapshotFile("combining-marks")
-		);
+		await expect(tablemark(data)).toMatchFileSnapshot(snapshotFile("combining-marks"));
 	});
 
 	test("handles columns with custom toCellText and toHeaderTitle", async () => {
@@ -353,21 +336,16 @@ describe("basic usage", () => {
 
 		await expect(
 			tablemark(data, {
-				toCellText: ({ key, value }) =>
-					key === "foo" ? `#${String(value)}` : String(value),
+				toCellText: ({ key, value }) => (key === "foo" ? `#${String(value)}` : String(value)),
 				toHeaderTitle: ({ key, title }) => (key === "foo" ? "FOO!" : title)
 			})
-		).toMatchFileSnapshot(
-			snapshotFile("column-custom-toCellText-toHeaderTitle")
-		);
+		).toMatchFileSnapshot(snapshotFile("column-custom-toCellText-toHeaderTitle"));
 	});
 
 	test("handles columns with missing/undefined values", async () => {
 		const data = [{ foo: 1 }, { bar: 2 }, { foo: 3, bar: 4 }];
 
-		await expect(tablemark(data)).toMatchFileSnapshot(
-			snapshotFile("column-missing-values")
-		);
+		await expect(tablemark(data)).toMatchFileSnapshot(snapshotFile("column-missing-values"));
 	});
 
 	test("allows missing keys when `unknownKeyStrategies: 'ignore'`", async () => {
@@ -390,17 +368,13 @@ describe("basic usage", () => {
 		await expect(
 			tablemark(data, {
 				headerCase: "pathCase",
-				toHeaderTitle: ({ key, title }) =>
-					key.toUpperCase() + title.toLowerCase()
+				toHeaderTitle: ({ key, title }) => key.toUpperCase() + title.toLowerCase()
 			})
 		).toMatchFileSnapshot(snapshotFile("headerCase-toHeaderTitle-combo"));
 	});
 
 	test("combines maxWidth, overflowStrategy, and lineBreakStrategy", async () => {
-		const data = [
-			{ text: "A very long line\nwith a break" },
-			{ text: "Short" }
-		];
+		const data = [{ text: "A very long line\nwith a break" }, { text: "Short" }];
 
 		await expect(
 			tablemark(data, {

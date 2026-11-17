@@ -11,9 +11,9 @@ import type {
 type ChangeCaseExports = keyof typeof changeCase;
 
 type TextCaseMethod = keyof {
-	[TKey in ChangeCaseExports as TKey extends `${string}Case`
-		? TKey
-		: never]: (typeof changeCase)[TKey];
+	[
+		TKey in ChangeCaseExports as TKey extends `${string}Case` ? TKey : never
+	]: (typeof changeCase)[TKey];
 };
 
 /**
@@ -79,7 +79,7 @@ export interface ColumnDescriptor {
 }
 
 export interface ToHeaderTitle<TKey = string> {
-	// eslint-disable-next-line @typescript-eslint/prefer-function-type
+	// oxlint-disable-next-line typescript/prefer-function-type -- Preserve the public interface.
 	(props: {
 		/**
 		 * Original object key.
@@ -93,7 +93,7 @@ export interface ToHeaderTitle<TKey = string> {
 }
 
 export interface ToCellText<TKey = string> {
-	// eslint-disable-next-line @typescript-eslint/prefer-function-type
+	// oxlint-disable-next-line typescript/prefer-function-type -- Preserve the public interface.
 	(props: {
 		/**
 		 * Original object key.
@@ -106,10 +106,7 @@ export interface ToCellText<TKey = string> {
 	}): string;
 }
 
-export interface TablemarkOptions<
-	TData extends InputData = InputData,
-	TKey = keyof TData[0]
-> {
+export interface TablemarkOptions<TData extends InputData = InputData, TKey = keyof TData[0]> {
 	/**
 	 * Default alignment to use for all columns, `left` by default.
 	 */

@@ -25,7 +25,7 @@ const splitAnsi = (string: string): string[] => {
 		}
 
 		if (pointer === offset && result.length > 0) {
-			// eslint-disable-next-line @typescript-eslint/no-non-null-assertion, unicorn/prefer-at
+			// oxlint-disable-next-line typescript/no-non-null-assertion, unicorn/prefer-at -- The last element exists and is updated in place.
 			result[result.length - 1]! += part;
 		} else {
 			if (offset === 0) {
@@ -39,13 +39,14 @@ const splitAnsi = (string: string): string[] => {
 	}
 
 	result.push(string.slice(pointer));
+
 	return result;
 };
 
 export const transformAnsiString = (
 	string: string,
 	transform: (string: string) => string
-) =>
+): string =>
 	splitAnsi(string)
 		.map((part, index) => {
 			if (index % 2 !== 0) {

@@ -1,15 +1,59 @@
 {
 	"search.exclude": {
+		// Don't search lock files
 		"package-lock.json": true,
 		"pnpm-lock.yaml": true
 	},
-	"prettier.arrowParens": "always",
-	"prettier.bracketSpacing": true,
-	"prettier.bracketSameLine": true,
-	"prettier.printWidth": 80,
-	"prettier.semi": true,
-	"prettier.singleQuote": false,
-	"prettier.trailingComma": "none",
-	"prettier.useTabs": true,
-	"typescript.tsdk": "node_modules\\typescript\\lib"
+
+	// General formatting
+	"editor.defaultFormatter": "oxc.oxc-vscode",
+	// Override each language's default formatter to ensure this takes precedence over user settings
+	"[javascript]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[typescript]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[javascriptreact]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[typescriptreact]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[html]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[css]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[tailwindcss]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[json]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[jsonc]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[markdown]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[yaml]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"editor.codeActionsOnSave": {
+		"source.fixAll": "always"
+	},
+	"editor.formatOnPaste": true,
+	"editor.formatOnSave": true,
+	"editor.formatOnSaveMode": "file",
+
+	// Use TypeScript 7 (tsgo)
+	"js/ts.experimental.useTsgo": true,
+	// Use the TypeScript SDK installed locally
+	// NOTE: tsrs currently does not support a single tsdk path for all platforms.
+	// Windows needs `./node_modules/@tsrs/win32-x64` as the tsdk path.
+	// https://github.com/oxc-project/tsrs/issues/970
+	"js/ts.tsdk.path": "./node_modules/tsrs/tsdk",
+	"js/ts.tsdk.promptToUseWorkspaceVersion": true
 }

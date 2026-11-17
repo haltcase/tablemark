@@ -1,28 +1,27 @@
 // @ts-check
 
-// oxlint-disable check-tag-names -- false positive on TSDoc import
 /**
- * @import { Context } from "@actions/github/lib/context"
- * @typedef {ReturnType<import("@actions/github").getOctokit>} Octokit
+ * @typedef {typeof import("@actions/github").context} Context
+ * @typedef {ReturnType<typeof import("@actions/github").getOctokit>} Octokit
+ * @typedef {import("@octokit/openapi-webhooks-types")
+ *   .components["schemas"]["webhook-pull-request-opened"]} PullRequestOpenedEvent
  */
-// oxlint-enable check-tag-names
 
 /**
- * @param {object} props
- * @param {Context} props.context
- * @param {Octokit} props.github
- * @returns
+ * @param {object} props -
+ * @param {Context & { payload: PullRequestOpenedEvent }} props.context -
+ * @param {Octokit} props.github -
  */
 export const commentOnNewPr = async ({ context, github }) => {
-	const login = context.payload.pull_request?.user.login;
+	const { payload } = context;
+	const pr = payload.pull_request;
+	const { login } = pr.user;
 	const mention = login ? `@${login}` : "there";
 	const contributingUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/blob/-/CONTRIBUTING.md`;
 
 	const isMaintainer =
 		login === "dependabot[bot]" ||
-		["OWNER", "MEMBER", "COLLABORATOR"].includes(
-			context.payload.pull_request?.author_association
-		);
+		["OWNER", "MEMBER", "COLLABORATOR"].includes(pr.author_association);
 
 	const greeting = isMaintainer
 		? `Thanks for your contribution.`

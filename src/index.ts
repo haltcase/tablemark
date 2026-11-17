@@ -1,9 +1,5 @@
 import { buildMarkdown } from "./markdown.js";
-import type {
-	InputData,
-	NonEmptyInputData,
-	TablemarkOptions
-} from "./types.js";
+import type { InputData, NonEmptyInputData, TablemarkOptions } from "./types.js";
 import { normalizeOptions } from "./utilities.js";
 
 export const tablemark = <T extends InputData>(
