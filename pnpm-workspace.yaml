@@ -16,6 +16,3 @@ publicHoistPattern:
 
 overrides:
   "vite@*": "catalog:"
-
-patchedDependencies:
-  wordwrapjs: patches/wordwrapjs.patch

@@ -196,25 +196,22 @@ catalogs:
 overrides:
   vite@*: npm:@voidzero-dev/vite-plus-core@8.4.0
 
-patchedDependencies:
-  wordwrapjs: 236cf0ee717b4576c4b3dfea6f403c0f988984b5a614727601d5a79dfa122c13
-
 importers:
 
   .:
     dependencies:
       ansi-regex:
-        specifier: ^6.2.2
-        version: 6.2.2
+        specifier: ^6.6.0
+        version: 6.6.0
       change-case:
         specifier: ^5.4.4
         version: 5.4.4
       string-width:
-        specifier: ^8.1.0
-        version: 8.1.0
+        specifier: ^8.3.0
+        version: 8.3.0
       wordwrapjs:
-        specifier: ^5.1.0
-        version: 5.1.0(patch_hash=236cf0ee717b4576c4b3dfea6f403c0f988984b5a614727601d5a79dfa122c13)
+        specifier: ^5.1.1
+        version: 5.1.1
       wrap-ansi:
         specifier: ^9.0.2
         version: 9.0.2
@@ -229,11 +226,11 @@ importers:
         specifier: ^6.0.1
         version: 6.0.1
       '@arethetypeswrong/core':
-        specifier: ^0.18.2
-        version: 0.18.2
+        specifier: ^0.18.5
+        version: 0.18.5
       '@commitlint/cli':
         specifier: ^19.8.1
-        version: 19.8.1(@types/node@24.3.1)(@typescript/typescript6@6.0.2)
+        version: 19.8.1(@types/node@24.19.4)(@typescript/typescript6@6.0.2)
       '@commitlint/config-conventional':
         specifier: ^19.8.1
         version: 19.8.1
@@ -242,7 +239,7 @@ importers:
         version: 19.8.1
       '@haltcase/style':
         specifier: 9.0.0
-        version: 9.0.0(@typescript/typescript6@6.0.2)(eslint@9.35.0(jiti@2.4.2)(supports-color@10.2.2))(postcss-html@2.0.1(postcss@8.5.33))(semantic-release@25.0.1(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(stylelint-order@6.0.4(stylelint@17.16.0(@typescript/typescript6@6.0.2)(supports-color@10.2.2)))(stylelint@17.16.0(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(supports-color@10.2.2)(tailwindcss@4.1.11)(vite-plus@1.9.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(jiti@2.4.2))
+        version: 9.0.0(@typescript/typescript6@6.0.2)(eslint@9.35.0(jiti@2.4.2)(supports-color@10.2.2))(postcss-html@2.0.1(postcss@8.5.33))(semantic-release@25.0.9(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(stylelint-order@6.0.4(stylelint@17.16.0(@typescript/typescript6@6.0.2)(supports-color@10.2.2)))(stylelint@17.16.0(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(supports-color@10.2.2)(tailwindcss@4.1.11)(vite-plus@1.9.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(jiti@2.4.2))
       '@octokit/openapi-webhooks-types':
         specifier: ^12.2.0
         version: 12.2.0
@@ -250,14 +247,14 @@ importers:
         specifier: ^14.1.0
         version: 14.1.0
       '@types/node':
-        specifier: ^24.3.1
-        version: 24.3.1
+        specifier: ^24.19.4
+        version: 24.19.4
       '@types/wordwrapjs':
         specifier: ^5.1.2
         version: 5.1.2
       semantic-release:
-        specifier: ^25.0.1
-        version: 25.0.1(@typescript/typescript6@6.0.2)(supports-color@10.2.2)
+        specifier: ^25.0.9
+        version: 25.0.9(@typescript/typescript6@6.0.2)(supports-color@10.2.2)
       tsrs:
         specifier: 'catalog:'
         version: 7.1.0-beta.tsrs7
@@ -266,10 +263,10 @@ importers:
         version: '@typescript/typescript6@6.0.2'
       vite:
         specifier: 'catalog:'
-        version: '@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7)'
+        version: '@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7)'
       vite-plus:
         specifier: 'catalog:'
-        version: 1.9.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(jiti@2.4.2)
+        version: 1.9.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(jiti@2.4.2)
 
 packages:
 
@@ -291,8 +288,8 @@ packages:
   '@andrewbranch/untar.js@1.0.3':
     resolution: {integrity: sha512-Jh15/qVmrLGhkKJBdXlK1+9tY4lZruYjsgkDFj08ZmDiWVBLJcqkok7Z0/R0In+i1rScBpJlSvrTS2Lm41Pbnw==}
 
-  '@arethetypeswrong/core@0.18.2':
-    resolution: {integrity: sha512-GiwTmBFOU1/+UVNqqCGzFJYfBXEytUkiI+iRZ6Qx7KmUVtLm00sYySkfe203C9QtPG11yOz1ZaMek8dT/xnlgg==}
+  '@arethetypeswrong/core@0.18.5':
+    resolution: {integrity: sha512-9ytjzGwxjm9Uz7I9avfbt5vlQt6uk9uRRESzJjqrznl6WKvI6dwYTo+vJ3U02Wrq/mR3iql/PzhvHhKdJIAjDQ==}
     engines: {node: '>=20'}
 
   '@babel/code-frame@7.27.1':
@@ -1126,8 +1123,8 @@ packages:
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
 
-  '@types/node@24.3.1':
-    resolution: {integrity: sha512-3vXmQDXy+woz+gnrTvuvNrPzekOi+Ds0ReMxw0LzBiK3a+1k0kQn9f2NWk+lgD4rJehFUmYy2gMhJ2ZI+7YP9g==}
+  '@types/node@24.19.4':
+    resolution: {integrity: sha512-s04odlR3ksJrLu7QLi+pddkWLD0RmSbcP9KuWn2/ozQKAp/YgwBC/6x9kJj8yAzZnGPfxePm7zm7nysVPCRagw==}
 
   '@types/normalize-package-data@2.4.4':
     resolution: {integrity: sha512-37i+OaWTh9qeK4LSHPsyRC7NahnGotNuZvjLSgcPzblpHB3rrCJxAOgI5gCdKm7coonsaX1Of0ILiTcnZjbfxA==}
@@ -1409,8 +1406,8 @@ packages:
     resolution: {integrity: sha512-quJQXlTSUGL2LH9SUXo8VwsY4soanhgo6LNSm84E1LBcE8s3O0wpdiRzyR9z/ZZJMlMWv37qOOb9pdJlMUEKFQ==}
     engines: {node: '>=8'}
 
-  ansi-regex@6.2.2:
-    resolution: {integrity: sha512-Bq3SmSpyFHaWjPk8If9yc6svM8c56dB5BAtW4Qbw5jHTwwXXcTLoRMkpDJp6VL0XzlWaCHTXrkFURMYmD0sLqg==}
+  ansi-regex@6.6.0:
+    resolution: {integrity: sha512-XZ5apbzreCbXSKwPjJstu8R0zOi247w3XYwWxtwBXgpZrCyc1Ka7p9/xY0A9/diMewmHbEKz+FIraWaEWjlN5g==}
     engines: {node: '>=12'}
 
   ansi-styles@3.2.1:
@@ -1659,15 +1656,6 @@ packages:
   dargs@8.1.0:
     resolution: {integrity: sha512-wAV9QHOsNbwnWdNW2FYvE1P56wtgSbM+3SZcdGiWQILwVjACCXDCI3Ai8QlCjMDB8YK5zySiXZYBiwGmNY3lnw==}
     engines: {node: '>=12'}
-
-  debug@4.4.1:
-    resolution: {integrity: sha512-KcKCqiftBJcZr++7ykoDIEwSa3XWowTfNPo92BYxjXiyYEVrUQh2aLyhxBCwww+heortUFxEJYcRzosstTEBYQ==}
-    engines: {node: '>=6.0'}
-    peerDependencies:
-      supports-color: '*'
-    peerDependenciesMeta:
-      supports-color:
-        optional: true
 
   debug@4.4.3:
     resolution: {integrity: sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==}
@@ -1938,9 +1926,6 @@ packages:
     peerDependenciesMeta:
       picomatch:
         optional: true
-
-  fflate@0.8.2:
-    resolution: {integrity: sha512-cPJU47OaAoCbg0pBvzsgpTPhmhqI5eJjh/JIu8tPj5q+T7iLvW/JAYUqmE7KOB4R1ZyEhzBaIQpQpardBF5z8A==}
 
   fflate@0.8.3:
     resolution: {integrity: sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==}
@@ -2570,6 +2555,10 @@ packages:
     resolution: {integrity: sha512-V6gygoYb/5EmNI+MEGrWkC+e6+Rr7mTmfHrxDbLzxQogBkgzo76rkok0Am6thgSF7Mv2nLOajAJj5vDJZEFn7g==}
     engines: {node: ^16.14.0 || >=18.0.0}
 
+  normalize-package-data@8.0.0:
+    resolution: {integrity: sha512-RWk+PI433eESQ7ounYxIp67CYuVsS1uYSonX3kA6ps/3LWfjVQa/ptEg6Y3T6uAMq1mWpX9PQ+qx+QaHpsc7gQ==}
+    engines: {node: ^20.17.0 || >=22.9.0}
+
   normalize-path@3.0.0:
     resolution: {integrity: sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA==}
     engines: {node: '>=0.10.0'}
@@ -2816,10 +2805,6 @@ packages:
     resolution: {integrity: sha512-JU3teHTNjmE2VCGFzuY8EXzCDVwEqB2a8fsIvwaStHhAWJEeVd1o1QD80CU6+ZdEXXSLbSsuLwJjkCBWqRQUVA==}
     engines: {node: '>=8.6'}
 
-  picomatch@4.0.3:
-    resolution: {integrity: sha512-5gTmgEY/sqK6gFXLIsQNH19lWb4ebPDLA4SdLP7dsWkIXHWlG66oPuVvXSGFPppYZz8ZDZq0dYYrbHfBCVUb1Q==}
-    engines: {node: '>=12'}
-
   picomatch@4.0.7:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
@@ -2913,6 +2898,14 @@ packages:
     resolution: {integrity: sha512-MbgfoNPANMdb4oRBNg5eqLbB2t2r+o5Ua1pNt8BqGp4I0FJZhuVSOj3PaBPni4azWuSzEdNn2evevzVmEk1ohQ==}
     engines: {node: '>=18'}
 
+  read-package-up@12.0.0:
+    resolution: {integrity: sha512-Q5hMVBYur/eQNWDdbF4/Wqqr9Bjvtrw2kjGxxBbKLbx8bVCL8gcArjTy8zDUuLGQicftpMuU0riQNcAsbtOVsw==}
+    engines: {node: '>=20'}
+
+  read-pkg@10.1.0:
+    resolution: {integrity: sha512-I8g2lArQiP78ll51UeMZojewtYgIRCKCWqZEgOO8c/uefTI+XDXvCSXu3+YNUaTNvZzobrL5+SqHjBrByRRTdg==}
+    engines: {node: '>=20'}
+
   read-pkg@9.0.1:
     resolution: {integrity: sha512-9viLL4/n1BJUCT1NXVTdS1jtm80yDEgR5T4yCelII49Mbj0v1rZdKqj7zCiYdbB0CuCgdrvHcNogAKTFPBocFA==}
     engines: {node: '>=18'}
@@ -2950,15 +2943,10 @@ packages:
   safe-buffer@5.1.2:
     resolution: {integrity: sha512-Gd2UZBJDkXlY7GbJxfsE8/nvKkUEU1G38c1siN6QP6a9PT9MmHB8GnpscSmMJSoF8LOIrt8ud/wPtojys4G6+g==}
 
-  semantic-release@25.0.1:
-    resolution: {integrity: sha512-0OCYLm0AfVilNGukM+w0C4aptITfuW1Mhvmz8LQliLeYbPOTFRCIJzoltWWx/F5zVFe6np9eNatBUHdAvMFeZg==}
+  semantic-release@25.0.9:
+    resolution: {integrity: sha512-bxve7csK0/Txr++CkfrmV+X1r4jqiSOw2WsSad9E2S68R+ZfLBwDn8IceM8WfiOmKQIHgsQc1cNA8Dzg7U75pg==}
     engines: {node: ^22.14.0 || >= 24.10.0}
     hasBin: true
-
-  semver-diff@5.0.0:
-    resolution: {integrity: sha512-0HbGtOm+S7T6NGQ/pxJSJipJvc4DK3FcRVMRkhsIwJDJ4Jcz5DQC1cPPzB5GhzyHjwttW878HaWQq46CkL3cqg==}
-    engines: {node: '>=12'}
-    deprecated: Deprecated as the semver package now supports this built-in.
 
   semver-regex@4.0.5:
     resolution: {integrity: sha512-hunMQrEy1T6Jr2uEVjrAIqjwWcQTgOAcIM52C8MY1EZSD3DDNft04XzvYKPqjED65bNVVko0YI38nYeEHCX3yw==}
@@ -3052,10 +3040,6 @@ packages:
   string-width@7.2.0:
     resolution: {integrity: sha512-tsaTIkKW9b4N+AEj+SVA+WhJzV7/zMhcSu78mLKWSk7cXMOSHsBKFWUs0fWwq8QyK3MgJBQRX6Gbi4kYbdvGkQ==}
     engines: {node: '>=18'}
-
-  string-width@8.1.0:
-    resolution: {integrity: sha512-Kxl3KJGb/gxkaUMOjRsQ8IrXiGW75O4E3RPjFIINOVH8AMl2SQ/yWdTzWwF3FevIX9LcMAjJW+GRwAlAbTSXdg==}
-    engines: {node: '>=20'}
 
   string-width@8.3.0:
     resolution: {integrity: sha512-ZbmZM0JCihQN91dWnxoipT2KOEyHqEyfRXUyjuRhW8b/xnqPDoq4gWEVApTVa9db2wN8mmoikgFBbjh71+cGeQ==}
@@ -3174,6 +3158,10 @@ packages:
     resolution: {integrity: sha512-9kY+CygyYM6j02t5YFHbNz2FN5QmYGv9zAjVp4lCDjlCw7amdckXlEt/bjMhUIfj4ThGRE4gCUH5+yGnNuPo5A==}
     engines: {node: '>=10.0.0'}
 
+  tagged-tag@1.0.0:
+    resolution: {integrity: sha512-yEFYrVhod+hdNyx7g5Bnkkb0G6si8HJurOoOEgC8B/O0uXLHlaey/65KRv6cuWBNhBgHKAROVpc7QyYqE5gFng==}
+    engines: {node: '>=20'}
+
   tailwindcss@4.1.11:
     resolution: {integrity: sha512-2E9TBm6MDD/xKYe+dvJZAmg3yxIEDNRc0jwlNyDg/4Fil2QcSLjFKGVff0lAf1jjeaArlG/M75Ey/EYr/OJtBA==}
 
@@ -3216,10 +3204,6 @@ packages:
   tinyexec@1.3.1:
     resolution: {integrity: sha512-GCvB3aoys96IuDFBMcTB46JOR6mdMtAToqwiW8JlWhsoh1mhHi/xn9ss/Dg7N555GiJyEt2qzoG/NHCwM6h1EA==}
     engines: {node: '>=18'}
-
-  tinyglobby@0.2.15:
-    resolution: {integrity: sha512-j2Zq4NyQYG5XMST4cbs02Ak8iJUdxRM0XI5QyxXuZOzKOINmWurp3smXu3y5wDcJrptwpSjgXHzIQxR0omXljQ==}
-    engines: {node: '>=12.0.0'}
 
   tinyglobby@0.2.17:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
@@ -3279,6 +3263,10 @@ packages:
     resolution: {integrity: sha512-TeTSQ6H5YHvpqVwBRcnLDCBnDOHWYu7IvGbHT6N8AOymcr9PJGjc1GTtiWZTYg0NCgYwvnYWEkVChQAr9bjfwA==}
     engines: {node: '>=16'}
 
+  type-fest@5.10.0:
+    resolution: {integrity: sha512-NoSdpq/WEiAg5sjmBkmV/hfxv6HJH4NqPNrqjtSO5CwRmpsDfaf4begxW34KdJykH/l1yHtwBWQkCRdoXO8mPA==}
+    engines: {node: '>=20'}
+
   typescript@5.6.1-rc:
     resolution: {integrity: sha512-E3b2+1zEFu84jB0YQi9BORDjz9+jGbwwy1Zi3G0LUNw7a7cePUrHMRNy8aPh53nXpkFGVHSxIZo5vKTfYaFiBQ==}
     engines: {node: '>=14.17'}
@@ -3297,8 +3285,8 @@ packages:
     engines: {node: '>=0.8.0'}
     hasBin: true
 
-  undici-types@7.10.0:
-    resolution: {integrity: sha512-t5Fy/nfn+14LuOc2KNYg75vZqClpAiqscVvMygNnlsHBFpSXdJaYtXMcdNLpl/Qvc3P2cB3s6lOV51nqsFq4ag==}
+  undici-types@7.24.6:
+    resolution: {integrity: sha512-WRNW+sJgj5OBN4/0JpHFqtqzhpbnV0GuB+OozA9gCL7a993SmU+1JBZCzLNxYsbMfIeDL+lTsphD5jN5N+n0zg==}
 
   undici@5.29.0:
     resolution: {integrity: sha512-raqeBD6NQK4SkWhQzeYKd1KmIG6dllBOTt55Rmkt4HtI9mwdWtJljnrXjAFUBLTSN67HWrOIZ3EPF4kjUw80Bg==}
@@ -3429,8 +3417,8 @@ packages:
   wordwrap@1.0.0:
     resolution: {integrity: sha512-gvVzJFlPycKc5dZN4yPkP8w7Dc37BtP1yczEneOb4uq34pXZcvrtRTmWV8W+Ume+XCxKgbjM+nevkyFPMybd4Q==}
 
-  wordwrapjs@5.1.0:
-    resolution: {integrity: sha512-JNjcULU2e4KJwUNv6CHgI46UvDGitb6dGryHajXTDiLgg1/RiGoPSDw4kZfYnwGtEXf2ZMeIewDQgFGzkCB2Sg==}
+  wordwrapjs@5.1.1:
+    resolution: {integrity: sha512-0yweIbkINJodk27gX9LBGMzyQdBDan3s/dEAiwBOj+Mf0PPyWL6/rikalkv8EeD0E8jm4o5RXEOrFTP3NXbhJg==}
     engines: {node: '>=12.17'}
 
   wrap-ansi@7.0.0:
@@ -3546,14 +3534,14 @@ snapshots:
 
   '@andrewbranch/untar.js@1.0.3': {}
 
-  '@arethetypeswrong/core@0.18.2':
+  '@arethetypeswrong/core@0.18.5':
     dependencies:
       '@andrewbranch/untar.js': 1.0.3
       '@loaderkit/resolve': 1.0.4
       cjs-module-lexer: 1.4.3
-      fflate: 0.8.2
+      fflate: 0.8.3
       lru-cache: 11.1.0
-      semver: 7.7.2
+      semver: 7.8.6
       typescript: 5.6.1-rc
       validate-npm-package-name: 5.0.1
 
@@ -3586,11 +3574,11 @@ snapshots:
   '@colors/colors@1.5.0':
     optional: true
 
-  '@commitlint/cli@19.8.1(@types/node@24.3.1)(@typescript/typescript6@6.0.2)':
+  '@commitlint/cli@19.8.1(@types/node@24.19.4)(@typescript/typescript6@6.0.2)':
     dependencies:
       '@commitlint/format': 19.8.1
       '@commitlint/lint': 19.8.1
-      '@commitlint/load': 19.8.1(@types/node@24.3.1)(@typescript/typescript6@6.0.2)
+      '@commitlint/load': 19.8.1(@types/node@24.19.4)(@typescript/typescript6@6.0.2)
       '@commitlint/read': 19.8.1
       '@commitlint/types': 19.8.1
       tinyexec: 1.0.1
@@ -3637,7 +3625,7 @@ snapshots:
       '@commitlint/rules': 19.8.1
       '@commitlint/types': 19.8.1
 
-  '@commitlint/load@19.8.1(@types/node@24.3.1)(@typescript/typescript6@6.0.2)':
+  '@commitlint/load@19.8.1(@types/node@24.19.4)(@typescript/typescript6@6.0.2)':
     dependencies:
       '@commitlint/config-validator': 19.8.1
       '@commitlint/execute-rule': 19.8.1
@@ -3645,7 +3633,7 @@ snapshots:
       '@commitlint/types': 19.8.1
       chalk: 5.4.1
       cosmiconfig: 9.0.0(@typescript/typescript6@6.0.2)
-      cosmiconfig-typescript-loader: 6.1.0(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(cosmiconfig@9.0.0(@typescript/typescript6@6.0.2))
+      cosmiconfig-typescript-loader: 6.1.0(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(cosmiconfig@9.0.0(@typescript/typescript6@6.0.2))
       lodash.isplainobject: 4.0.6
       lodash.merge: 4.6.2
       lodash.uniq: 4.5.0
@@ -3876,12 +3864,12 @@ snapshots:
 
   '@fastify/busboy@2.1.1': {}
 
-  '@haltcase/style@9.0.0(@typescript/typescript6@6.0.2)(eslint@9.35.0(jiti@2.4.2)(supports-color@10.2.2))(postcss-html@2.0.1(postcss@8.5.33))(semantic-release@25.0.1(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(stylelint-order@6.0.4(stylelint@17.16.0(@typescript/typescript6@6.0.2)(supports-color@10.2.2)))(stylelint@17.16.0(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(supports-color@10.2.2)(tailwindcss@4.1.11)(vite-plus@1.9.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(jiti@2.4.2))':
+  '@haltcase/style@9.0.0(@typescript/typescript6@6.0.2)(eslint@9.35.0(jiti@2.4.2)(supports-color@10.2.2))(postcss-html@2.0.1(postcss@8.5.33))(semantic-release@25.0.9(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(stylelint-order@6.0.4(stylelint@17.16.0(@typescript/typescript6@6.0.2)(supports-color@10.2.2)))(stylelint@17.16.0(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(supports-color@10.2.2)(tailwindcss@4.1.11)(vite-plus@1.9.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(jiti@2.4.2))':
     dependencies:
       '@dreamsicle.io/stylelint-config-tailwindcss': 1.2.2(stylelint@17.16.0(@typescript/typescript6@6.0.2)(supports-color@10.2.2))
       '@eslint-react/eslint-plugin': 5.30.7(@typescript/typescript6@6.0.2)(eslint@9.35.0(jiti@2.4.2)(supports-color@10.2.2))(supports-color@10.2.2)
       '@oxlint/plugins': 1.89.0
-      '@semantic-release/exec': 7.1.0(semantic-release@25.0.1(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(supports-color@10.2.2)
+      '@semantic-release/exec': 7.1.0(semantic-release@25.0.9(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(supports-color@10.2.2)
       es-toolkit: 1.53.2
       eslint-plugin-react-you-might-not-need-an-effect: 1.3.4(eslint@9.35.0(jiti@2.4.2)(supports-color@10.2.2))
       local-pkg: 1.2.1
@@ -3893,7 +3881,7 @@ snapshots:
     optionalDependencies:
       stylelint: 17.16.0(@typescript/typescript6@6.0.2)(supports-color@10.2.2)
       typescript: '@typescript/typescript6@6.0.2'
-      vite-plus: 1.9.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(jiti@2.4.2)
+      vite-plus: 1.9.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(jiti@2.4.2)
     transitivePeerDependencies:
       - '@typescript/native'
       - eslint
@@ -4208,23 +4196,23 @@ snapshots:
 
   '@sec-ant/readable-stream@0.4.1': {}
 
-  '@semantic-release/commit-analyzer@13.0.1(semantic-release@25.0.1(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@semantic-release/commit-analyzer@13.0.1(semantic-release@25.0.9(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       conventional-changelog-angular: 8.0.0
       conventional-changelog-writer: 8.2.0
       conventional-commits-filter: 5.0.0
       conventional-commits-parser: 6.2.0
-      debug: 4.4.1(supports-color@10.2.2)
+      debug: 4.4.3(supports-color@10.2.2)
       import-from-esm: 2.0.0(supports-color@10.2.2)
       lodash-es: 4.17.21
       micromatch: 4.0.8
-      semantic-release: 25.0.1(@typescript/typescript6@6.0.2)(supports-color@10.2.2)
+      semantic-release: 25.0.9(@typescript/typescript6@6.0.2)(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
   '@semantic-release/error@4.0.0': {}
 
-  '@semantic-release/exec@7.1.0(semantic-release@25.0.1(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@semantic-release/exec@7.1.0(semantic-release@25.0.9(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       '@semantic-release/error': 4.0.0
       aggregate-error: 3.1.0
@@ -4232,11 +4220,11 @@ snapshots:
       execa: 9.6.0
       lodash-es: 4.17.21
       parse-json: 8.3.0
-      semantic-release: 25.0.1(@typescript/typescript6@6.0.2)(supports-color@10.2.2)
+      semantic-release: 25.0.9(@typescript/typescript6@6.0.2)(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
-  '@semantic-release/github@12.0.0(semantic-release@25.0.1(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@semantic-release/github@12.0.0(semantic-release@25.0.9(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       '@octokit/core': 7.0.3
       '@octokit/plugin-paginate-rest': 13.1.1(@octokit/core@7.0.3)
@@ -4244,7 +4232,7 @@ snapshots:
       '@octokit/plugin-throttling': 11.0.1(@octokit/core@7.0.3)
       '@semantic-release/error': 4.0.0
       aggregate-error: 5.0.0
-      debug: 4.4.1(supports-color@10.2.2)
+      debug: 4.4.3(supports-color@10.2.2)
       dir-glob: 3.0.1
       http-proxy-agent: 7.0.2(supports-color@10.2.2)
       https-proxy-agent: 7.0.6(supports-color@10.2.2)
@@ -4252,13 +4240,13 @@ snapshots:
       lodash-es: 4.17.21
       mime: 4.0.7
       p-filter: 4.1.0
-      semantic-release: 25.0.1(@typescript/typescript6@6.0.2)(supports-color@10.2.2)
-      tinyglobby: 0.2.15
+      semantic-release: 25.0.9(@typescript/typescript6@6.0.2)(supports-color@10.2.2)
+      tinyglobby: 0.2.17
       url-join: 5.0.0
     transitivePeerDependencies:
       - supports-color
 
-  '@semantic-release/npm@13.1.1(semantic-release@25.0.1(@typescript/typescript6@6.0.2)(supports-color@10.2.2))':
+  '@semantic-release/npm@13.1.1(semantic-release@25.0.9(@typescript/typescript6@6.0.2)(supports-color@10.2.2))':
     dependencies:
       '@actions/core': 1.11.1
       '@semantic-release/error': 4.0.0
@@ -4273,23 +4261,23 @@ snapshots:
       rc: 1.2.8
       read-pkg: 9.0.1
       registry-auth-token: 5.1.0
-      semantic-release: 25.0.1(@typescript/typescript6@6.0.2)(supports-color@10.2.2)
-      semver: 7.7.2
+      semantic-release: 25.0.9(@typescript/typescript6@6.0.2)(supports-color@10.2.2)
+      semver: 7.8.6
       tempy: 3.1.0
 
-  '@semantic-release/release-notes-generator@14.1.0(semantic-release@25.0.1(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@semantic-release/release-notes-generator@14.1.0(semantic-release@25.0.9(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       conventional-changelog-angular: 8.0.0
       conventional-changelog-writer: 8.2.0
       conventional-commits-filter: 5.0.0
       conventional-commits-parser: 6.2.0
-      debug: 4.4.1(supports-color@10.2.2)
+      debug: 4.4.3(supports-color@10.2.2)
       get-stream: 7.0.1
       import-from-esm: 2.0.0(supports-color@10.2.2)
       into-stream: 7.0.0
       lodash-es: 4.17.21
       read-package-up: 11.0.0
-      semantic-release: 25.0.1(@typescript/typescript6@6.0.2)(supports-color@10.2.2)
+      semantic-release: 25.0.9(@typescript/typescript6@6.0.2)(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
@@ -4344,7 +4332,7 @@ snapshots:
 
   '@types/conventional-commits-parser@5.0.1':
     dependencies:
-      '@types/node': 24.3.1
+      '@types/node': 24.19.4
 
   '@types/deep-eql@4.0.2': {}
 
@@ -4352,9 +4340,9 @@ snapshots:
 
   '@types/json-schema@7.0.15': {}
 
-  '@types/node@24.3.1':
+  '@types/node@24.19.4':
     dependencies:
-      undici-types: 7.10.0
+      undici-types: 7.24.6
 
   '@types/normalize-package-data@2.4.4': {}
 
@@ -4416,29 +4404,29 @@ snapshots:
     dependencies:
       '@typescript/old': typescript@6.0.3
 
-  '@vitest/browser-preview@5.1.2(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))(vitest@5.1.2)':
+  '@vitest/browser-preview@5.1.2(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))(vitest@5.1.2)':
     dependencies:
       '@testing-library/dom': 10.4.2
       '@testing-library/user-event': 14.6.12(@testing-library/dom@10.4.2)
-      '@vitest/browser': 5.1.2(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))(vitest@5.1.2)
-      vitest: 5.1.2(@types/node@24.3.1)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))
+      '@vitest/browser': 5.1.2(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))(vitest@5.1.2)
+      vitest: 5.1.2(@types/node@24.19.4)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))
     transitivePeerDependencies:
       - bufferutil
       - msw
       - utf-8-validate
       - vite
 
-  '@vitest/browser@5.1.2(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))(vitest@5.1.2)':
+  '@vitest/browser@5.1.2(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))(vitest@5.1.2)':
     dependencies:
       '@blazediff/core': 1.10.0
-      '@vitest/mocker': 5.1.2(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))
+      '@vitest/mocker': 5.1.2(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))
       '@vitest/ui': 5.1.2(vitest@5.1.2)
       '@vitest/utils': 5.1.2
       magic-string: 1.4.5
       pngjs: 7.0.0
       sirv: 3.0.2
       tinyrainbow: 3.2.0
-      vitest: 5.1.2(@types/node@24.3.1)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))
+      vitest: 5.1.2(@types/node@24.19.4)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))
       ws: 8.23.0
     transitivePeerDependencies:
       - bufferutil
@@ -4446,14 +4434,14 @@ snapshots:
       - utf-8-validate
       - vite
 
-  '@vitest/mocker@5.1.2(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))':
+  '@vitest/mocker@5.1.2(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      vite: '@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7)'
+      vite: '@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7)'
 
   '@vitest/pretty-format@5.1.2':
     dependencies:
@@ -4476,7 +4464,7 @@ snapshots:
       pathe: 2.0.3
       sirv: 3.0.2
       tinyrainbow: 3.2.0
-      vitest: 5.1.2(@types/node@24.3.1)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))
+      vitest: 5.1.2(@types/node@24.19.4)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))
 
   '@vitest/utils@5.1.2':
     dependencies:
@@ -4484,7 +4472,7 @@ snapshots:
       convert-source-map: 2.0.0
       tinyrainbow: 3.2.0
 
-  '@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7)':
+  '@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7)':
     dependencies:
       '@oxc-project/runtime': 0.161.0
       '@oxc-project/types': 0.161.0
@@ -4492,8 +4480,8 @@ snapshots:
       postcss: 8.5.33
       yuku: 0.29.0
     optionalDependencies:
-      '@arethetypeswrong/core': 0.18.2
-      '@types/node': 24.3.1
+      '@arethetypeswrong/core': 0.18.5
+      '@types/node': 24.19.4
       '@voidzero-dev/vite-plus-darwin-arm64': 1.9.0
       '@voidzero-dev/vite-plus-darwin-x64': 1.9.0
       '@voidzero-dev/vite-plus-linux-arm64-gnu': 1.9.0
@@ -4595,7 +4583,7 @@ snapshots:
 
   ansi-regex@5.0.1: {}
 
-  ansi-regex@6.2.2: {}
+  ansi-regex@6.6.0: {}
 
   ansi-styles@3.2.1:
     dependencies:
@@ -4713,7 +4701,7 @@ snapshots:
   cliui@9.0.1:
     dependencies:
       string-width: 7.2.0
-      strip-ansi: 7.1.0
+      strip-ansi: 7.2.0
       wrap-ansi: 9.0.2
 
   color-convert@1.9.3:
@@ -4765,7 +4753,7 @@ snapshots:
       conventional-commits-filter: 5.0.0
       handlebars: 4.7.8
       meow: 13.2.0
-      semver: 7.7.2
+      semver: 7.8.6
 
   conventional-commits-filter@5.0.0: {}
 
@@ -4786,9 +4774,9 @@ snapshots:
 
   core-util-is@1.0.3: {}
 
-  cosmiconfig-typescript-loader@6.1.0(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(cosmiconfig@9.0.0(@typescript/typescript6@6.0.2)):
+  cosmiconfig-typescript-loader@6.1.0(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(cosmiconfig@9.0.0(@typescript/typescript6@6.0.2)):
     dependencies:
-      '@types/node': 24.3.1
+      '@types/node': 24.19.4
       cosmiconfig: 9.0.0(@typescript/typescript6@6.0.2)
       jiti: 2.4.2
       typescript: '@typescript/typescript6@6.0.2'
@@ -4831,12 +4819,6 @@ snapshots:
   csstype@3.2.3: {}
 
   dargs@8.1.0: {}
-
-  debug@4.4.1(supports-color@10.2.2):
-    dependencies:
-      ms: 2.1.3
-    optionalDependencies:
-      supports-color: 10.2.2
 
   debug@4.4.3(supports-color@10.2.2):
     dependencies:
@@ -5159,15 +5141,9 @@ snapshots:
     dependencies:
       reusify: 1.1.0
 
-  fdir@6.5.0(picomatch@4.0.3):
-    optionalDependencies:
-      picomatch: 4.0.3
-
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
       picomatch: 4.0.7
-
-  fflate@0.8.2: {}
 
   fflate@0.8.3: {}
 
@@ -5361,14 +5337,14 @@ snapshots:
   http-proxy-agent@7.0.2(supports-color@10.2.2):
     dependencies:
       agent-base: 7.1.4
-      debug: 4.4.1(supports-color@10.2.2)
+      debug: 4.4.3(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
   https-proxy-agent@7.0.6(supports-color@10.2.2):
     dependencies:
       agent-base: 7.1.4
-      debug: 4.4.1(supports-color@10.2.2)
+      debug: 4.4.3(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
@@ -5387,8 +5363,8 @@ snapshots:
 
   import-from-esm@2.0.0(supports-color@10.2.2):
     dependencies:
-      debug: 4.4.1(supports-color@10.2.2)
-      import-meta-resolve: 4.1.0
+      debug: 4.4.3(supports-color@10.2.2)
+      import-meta-resolve: 4.2.0
     transitivePeerDependencies:
       - supports-color
 
@@ -5622,7 +5598,7 @@ snapshots:
   marked-terminal@7.3.0(marked@15.0.12):
     dependencies:
       ansi-escapes: 7.0.0
-      ansi-regex: 6.2.2
+      ansi-regex: 6.6.0
       chalk: 5.4.1
       cli-highlight: 2.1.11
       cli-table3: 0.6.5
@@ -5704,7 +5680,13 @@ snapshots:
   normalize-package-data@6.0.2:
     dependencies:
       hosted-git-info: 7.0.2
-      semver: 7.7.2
+      semver: 7.8.6
+      validate-npm-package-license: 3.0.4
+
+  normalize-package-data@8.0.0:
+    dependencies:
+      hosted-git-info: 9.0.2
+      semver: 7.8.6
       validate-npm-package-license: 3.0.4
 
   normalize-path@3.0.0: {}
@@ -5743,7 +5725,7 @@ snapshots:
       type-check: 0.4.0
       word-wrap: 1.2.5
 
-  oxfmt@0.81.0(vite-plus@1.9.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(jiti@2.4.2)):
+  oxfmt@0.81.0(vite-plus@1.9.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(jiti@2.4.2)):
     dependencies:
       tinypool: 2.2.0
     optionalDependencies:
@@ -5766,9 +5748,9 @@ snapshots:
       '@oxfmt/binding-win32-arm64-msvc': 0.81.0
       '@oxfmt/binding-win32-ia32-msvc': 0.81.0
       '@oxfmt/binding-win32-x64-msvc': 0.81.0
-      vite-plus: 1.9.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(jiti@2.4.2)
+      vite-plus: 1.9.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(jiti@2.4.2)
 
-  oxlint@1.96.0(vite-plus@1.9.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(jiti@2.4.2)):
+  oxlint@1.96.0(vite-plus@1.9.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(jiti@2.4.2)):
     optionalDependencies:
       '@oxlint/binding-android-arm-eabi': 1.96.0
       '@oxlint/binding-android-arm64': 1.96.0
@@ -5789,7 +5771,7 @@ snapshots:
       '@oxlint/binding-win32-arm64-msvc': 1.96.0
       '@oxlint/binding-win32-ia32-msvc': 1.96.0
       '@oxlint/binding-win32-x64-msvc': 1.96.0
-      vite-plus: 1.9.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(jiti@2.4.2)
+      vite-plus: 1.9.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(jiti@2.4.2)
 
   p-each-series@3.0.0: {}
 
@@ -5878,8 +5860,6 @@ snapshots:
   picocolors@1.1.1: {}
 
   picomatch@2.3.1: {}
-
-  picomatch@4.0.3: {}
 
   picomatch@4.0.7: {}
 
@@ -5972,6 +5952,20 @@ snapshots:
       read-pkg: 9.0.1
       type-fest: 4.41.0
 
+  read-package-up@12.0.0:
+    dependencies:
+      find-up-simple: 1.0.1
+      read-pkg: 10.1.0
+      type-fest: 5.10.0
+
+  read-pkg@10.1.0:
+    dependencies:
+      '@types/normalize-package-data': 2.4.4
+      normalize-package-data: 8.0.0
+      parse-json: 8.3.0
+      type-fest: 5.10.0
+      unicorn-magic: 0.4.1
+
   read-pkg@9.0.1:
     dependencies:
       '@types/normalize-package-data': 2.4.4
@@ -6010,16 +6004,16 @@ snapshots:
 
   safe-buffer@5.1.2: {}
 
-  semantic-release@25.0.1(@typescript/typescript6@6.0.2)(supports-color@10.2.2):
+  semantic-release@25.0.9(@typescript/typescript6@6.0.2)(supports-color@10.2.2):
     dependencies:
-      '@semantic-release/commit-analyzer': 13.0.1(semantic-release@25.0.1(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(supports-color@10.2.2)
+      '@semantic-release/commit-analyzer': 13.0.1(semantic-release@25.0.9(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(supports-color@10.2.2)
       '@semantic-release/error': 4.0.0
-      '@semantic-release/github': 12.0.0(semantic-release@25.0.1(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(supports-color@10.2.2)
-      '@semantic-release/npm': 13.1.1(semantic-release@25.0.1(@typescript/typescript6@6.0.2)(supports-color@10.2.2))
-      '@semantic-release/release-notes-generator': 14.1.0(semantic-release@25.0.1(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(supports-color@10.2.2)
+      '@semantic-release/github': 12.0.0(semantic-release@25.0.9(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(supports-color@10.2.2)
+      '@semantic-release/npm': 13.1.1(semantic-release@25.0.9(@typescript/typescript6@6.0.2)(supports-color@10.2.2))
+      '@semantic-release/release-notes-generator': 14.1.0(semantic-release@25.0.9(@typescript/typescript6@6.0.2)(supports-color@10.2.2))(supports-color@10.2.2)
       aggregate-error: 5.0.0
-      cosmiconfig: 9.0.0(@typescript/typescript6@6.0.2)
-      debug: 4.4.1(supports-color@10.2.2)
+      cosmiconfig: 9.0.2(@typescript/typescript6@6.0.2)
+      debug: 4.4.3(supports-color@10.2.2)
       env-ci: 11.2.0
       execa: 9.6.0
       figures: 6.1.0
@@ -6035,19 +6029,14 @@ snapshots:
       micromatch: 4.0.8
       p-each-series: 3.0.0
       p-reduce: 3.0.0
-      read-package-up: 11.0.0
+      read-package-up: 12.0.0
       resolve-from: 5.0.0
-      semver: 7.7.2
-      semver-diff: 5.0.0
+      semver: 7.8.6
       signale: 1.4.0
       yargs: 18.0.0
     transitivePeerDependencies:
       - supports-color
       - typescript
-
-  semver-diff@5.0.0:
-    dependencies:
-      semver: 7.7.2
 
   semver-regex@4.0.5: {}
 
@@ -6134,11 +6123,6 @@ snapshots:
       get-east-asian-width: 1.3.0
       strip-ansi: 7.1.0
 
-  string-width@8.1.0:
-    dependencies:
-      get-east-asian-width: 1.3.0
-      strip-ansi: 7.1.0
-
   string-width@8.3.0:
     dependencies:
       get-east-asian-width: 1.7.0
@@ -6154,11 +6138,11 @@ snapshots:
 
   strip-ansi@7.1.0:
     dependencies:
-      ansi-regex: 6.2.2
+      ansi-regex: 6.6.0
 
   strip-ansi@7.2.0:
     dependencies:
-      ansi-regex: 6.2.2
+      ansi-regex: 6.6.0
 
   strip-bom@3.0.0: {}
 
@@ -6281,6 +6265,8 @@ snapshots:
       string-width: 4.2.3
       strip-ansi: 6.0.1
 
+  tagged-tag@1.0.0: {}
+
   tailwindcss@4.1.11: {}
 
   temp-dir@3.0.0: {}
@@ -6318,11 +6304,6 @@ snapshots:
   tinyexec@1.0.1: {}
 
   tinyexec@1.3.1: {}
-
-  tinyglobby@0.2.15:
-    dependencies:
-      fdir: 6.5.0(picomatch@4.0.3)
-      picomatch: 4.0.3
 
   tinyglobby@0.2.17:
     dependencies:
@@ -6370,6 +6351,10 @@ snapshots:
 
   type-fest@4.41.0: {}
 
+  type-fest@5.10.0:
+    dependencies:
+      tagged-tag: 1.0.0
+
   typescript@5.6.1-rc: {}
 
   typescript@6.0.3: {}
@@ -6379,7 +6364,7 @@ snapshots:
   uglify-js@3.19.3:
     optional: true
 
-  undici-types@7.10.0: {}
+  undici-types@7.24.6: {}
 
   undici@5.29.0:
     dependencies:
@@ -6418,23 +6403,23 @@ snapshots:
 
   validate-npm-package-name@5.0.1: {}
 
-  vite-plus@1.9.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(jiti@2.4.2):
+  vite-plus@1.9.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(jiti@2.4.2):
     dependencies:
       '@oxc-project/runtime': 0.161.0
       '@oxc-project/types': 0.161.0
       '@oxlint/plugins': 1.96.0
-      '@vitest/browser': 5.1.2(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))(vitest@5.1.2)
-      '@vitest/browser-preview': 5.1.2(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))(vitest@5.1.2)
-      '@vitest/mocker': 5.1.2(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))
+      '@vitest/browser': 5.1.2(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))(vitest@5.1.2)
+      '@vitest/browser-preview': 5.1.2(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))(vitest@5.1.2)
+      '@vitest/mocker': 5.1.2(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))
       '@vitest/pretty-format': 5.1.2
       '@vitest/snapshot': 5.1.2
       '@vitest/spy': 5.1.2
       '@vitest/utils': 5.1.2
-      oxfmt: 0.81.0(vite-plus@1.9.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(jiti@2.4.2))
-      oxlint: 1.96.0(vite-plus@1.9.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(jiti@2.4.2))
+      oxfmt: 0.81.0(vite-plus@1.9.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(jiti@2.4.2))
+      oxlint: 1.96.0(vite-plus@1.9.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(jiti@2.4.2))
       tsrs: 7.1.0-beta.tsrs7
-      vite: '@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7)'
-      vitest: 5.1.2(@types/node@24.3.1)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))
+      vite: '@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7)'
+      vitest: 5.1.2(@types/node@24.19.4)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))
     optionalDependencies:
       '@voidzero-dev/vite-plus-darwin-arm64': 1.9.0
       '@voidzero-dev/vite-plus-darwin-x64': 1.9.0
@@ -6480,10 +6465,10 @@ snapshots:
       - vue-tsc
       - yaml
 
-  vitest@5.1.2(@types/node@24.3.1)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7)):
+  vitest@5.1.2(@types/node@24.19.4)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7)):
     dependencies:
       '@types/chai': 5.2.2
-      '@vitest/mocker': 5.1.2(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))
+      '@vitest/mocker': 5.1.2(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -6494,11 +6479,11 @@ snapshots:
       tinybench: 6.2.3
       tinyexec: 1.3.1
       tinyglobby: 0.2.17
-      vite: '@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7)'
+      vite: '@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7)'
       why-is-node-running: 3.2.1
     optionalDependencies:
-      '@types/node': 24.3.1
-      '@vitest/browser-preview': 5.1.2(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.2)(@types/node@24.3.1)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))(vitest@5.1.2)
+      '@types/node': 24.19.4
+      '@vitest/browser-preview': 5.1.2(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(jiti@2.4.2)(tsrs@7.1.0-beta.tsrs7))(vitest@5.1.2)
       '@vitest/ui': 5.1.2(vitest@5.1.2)
     transitivePeerDependencies:
       - msw
@@ -6517,7 +6502,7 @@ snapshots:
 
   wordwrap@1.0.0: {}
 
-  wordwrapjs@5.1.0(patch_hash=236cf0ee717b4576c4b3dfea6f403c0f988984b5a614727601d5a79dfa122c13): {}
+  wordwrapjs@5.1.1: {}
 
   wrap-ansi@7.0.0:
     dependencies:
