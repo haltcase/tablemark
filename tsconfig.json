@@ -1,11 +1,12 @@
 {
 	"extends": "@haltcase/style/typescript/node24",
 	"compilerOptions": {
+		"allowJs": true,
 		"lib": ["es2024"],
 		"moduleResolution": "nodenext",
 		"noEmit": true,
 		"resolveJsonModule": true
 	},
-	"include": ["src", "tests", "*.ts"],
+	"include": ["src", "tests", "*.ts", ".github/scripts"],
 	"exclude": ["node_modules"]
 }

@@ -139,14 +139,14 @@ In this example, the release notes would look like this:
 
 ## Updating dependencies
 
-To check for outdated dependencies, run:
+Preview minor and patch updates with Syncpack:
 
 ```sh
-npx npm-check-updates
+pnpm dlx syncpack update --target minor --dry-run
 ```
 
-This lists which dependencies have updates. Unlike `npm outdated`, `npm-check-updates` has a `-u`
-flag which conveniently updates `package.json`.
+Remove `--dry-run` to apply updates, then run `pnpm install` to refresh the lockfile. For GitHub
+Actions updates, use `pnpm dlx actions-up --recursive --dir .github`.
 
 When updating packages, it's important to read the release notes for every updated package,
 including minor updates, as rules and extended configs may have changed.

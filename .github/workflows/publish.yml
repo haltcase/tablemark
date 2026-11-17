@@ -23,6 +23,8 @@ jobs:
 
       - name: Install
         uses: ./.github/composite-actions/install
+        with:
+          node-version: "26"
 
       - name: Release
         env:

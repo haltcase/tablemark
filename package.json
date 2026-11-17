@@ -50,19 +50,20 @@
 		"wrap-ansi": "^9.0.2"
 	},
 	"devDependencies": {
-		"@actions/core": "^1.11.1",
-		"@actions/exec": "^1.1.1",
-		"@actions/github": "^6.0.1",
-		"@arethetypeswrong/core": "^0.18.5",
-		"@commitlint/cli": "^19.8.1",
-		"@commitlint/config-conventional": "^19.8.1",
-		"@commitlint/types": "^19.8.1",
+		"@actions/core": "3.0.1",
+		"@actions/exec": "3.0.0",
+		"@actions/github": "9.1.1",
+		"@arethetypeswrong/core": "0.18.5",
+		"@commitlint/cli": "21.3.0",
+		"@commitlint/config-conventional": "21.3.0",
+		"@commitlint/types": "21.3.0",
 		"@haltcase/style": "9.0.0",
-		"@octokit/openapi-webhooks-types": "^12.2.0",
-		"@octokit/types": "^14.1.0",
-		"@types/node": "^24.19.4",
-		"@types/wordwrapjs": "^5.1.2",
-		"semantic-release": "^25.0.9",
+		"@octokit/openapi-webhooks-types": "12.2.0",
+		"@octokit/types": "18.0.0",
+		"@semantic-release/exec": "7.1.0",
+		"@types/node": "24.19.4",
+		"@types/wordwrapjs": "5.1.2",
+		"semantic-release": "26.0.1",
 		"tsrs": "catalog:",
 		"typescript": "npm:@typescript/typescript6@6.0.2",
 		"vite": "catalog:",
@@ -72,7 +73,7 @@
 		"packageManager": {
 			"name": "pnpm",
 			"version": "12.27.0",
-			"onFail": "warn"
+			"onFail": "download"
 		},
 		"runtime": {
 			"name": "node",
