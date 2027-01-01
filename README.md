@@ -125,9 +125,16 @@ tablemark(
 
 ### `options.columns`
 
-Describe the columns of the table. Each column can be a simple string to rename the column or an
-object with properties to further customize the column's behavior. The following properties are
-available and will override behavior specified elsewhere in `options`:
+The first object in `input` determines which columns appear and in what order. Each entry in
+`options.columns` configures the column at the same position. A string sets the header, and an
+object can also set the properties listed below. Extra entries are ignored. Columns without an entry
+use the table-wide settings.
+
+For example, with `[{ a: 1, c: 3 }]` and `columns: ["a", "b", "c"]`, the headers are `a` and `b`,
+and `3` appears under `b`. To include all three columns, give the first object all three keys in the
+desired order, such as `{ a: 1, b: "", c: 3 }`.
+
+The following properties override the corresponding settings in `options`.
 
 - `name`: Name of the column used as the title in the header row.
 - `align`: Horizontal alignment of the column content.
