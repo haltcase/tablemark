@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Keep the existing security-only update policy.
+    open-pull-requests-limit: 0
+    ignore:
+      # Update the Vite+ toolchain with `vp migrate`, then sync tsrs with local `vp toolchain`.
+      - dependency-name: vite-plus
+      - dependency-name: vite
+      - dependency-name: "@voidzero-dev/vite-plus-core"
+      - dependency-name: vitest
+      - dependency-name: tsrs
